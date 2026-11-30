@@ -28,7 +28,7 @@ export const initialCertifications: CertificationData[] = [
     description:
       '経済産業省認定の国家試験。AIやDX、セキュリティ、経営戦略、会計・法務など、ITを利活用するすべての社会人に必要な基礎知識を証明します。',
     advice:
-      'まずは「ITパスポート過去問道場」を隙間時間に繰り返し解くのが王道です。用語が難しいと感じたら、AIプロンプト辞典を活用して「中学生でも分かるように例えて」とAIに解説させると理解が一気に進みます！',
+      'まずは「ITパスポート過去問道場」を隙間時間に繰り返し解くのが王道です。用語が難しいと感じたら、AIプロンプト逆引き辞典を活用して「中学生でも分かるように例えて」とAIに解説させると理解が一気に進みます！',
     officialUrl: 'https://www3.jitec.ipa.go.jp/JitesCbt/index.html',
     applyUrl: 'https://www3.jitec.ipa.go.jp/JitesCbt/html/application/applies.html',
     studyLinks: [
@@ -227,7 +227,7 @@ export const initialCertifications: CertificationData[] = [
     description:
       'データサイエンティスト協会が実施。データサイエンス力（統計・数理・機械学習）、データエンジニアリング力（SQL・IT基礎）、ビジネス力の3領域をバランスよく評価します。',
     advice:
-      'IT・ビジネス・統計（高校数学〜基礎統計）を幅広く問われます。G検定や基本情報と重なる知識も多いため、公式スキルチェックリストを軸に、無料の問題集サイトで計算問題（確率・統計・SQL）の解き方をパターン化しておくのがおすすめです。',
+      'IT・ビジネス・統計（高校数学〜基礎統計）が幅広く問われます。G検定や基本情報と重なる知識も多いため、公式スキルチェックリストを軸に、無料の問題集サイトで計算問題（確率・統計・SQL）の解き方をパターン化しておくのがおすすめです。',
     officialUrl: 'https://www.datascientist.or.jp/dscertification/',
     applyUrl: 'https://cbt-s.com/examinee/examination/datascientist.html',
     studyLinks: [
