@@ -4,10 +4,8 @@ import type { PortfolioData } from '../../types'
 import { useApi } from '../../hooks/useApi'
 import { API_BASE_URL } from '../../config'
 import BackToHomeButton from '../../components/BackToHomeButton'
-
-function isSafeHttpUrl(url?: string): url is string {
-  return typeof url === 'string' && /^https?:\/\//i.test(url.trim())
-}
+import SearchInput from '../../components/SearchInput'
+import { isSafeHttpUrl } from '../../utils/url'
 
 function resolveThumbnailUrl(thumbnail?: string): string {
   const value = (thumbnail || '').trim()
@@ -68,25 +66,15 @@ export default function Portfolios() {
           事業所で制作したWebアプリ・Webサイトなどのポートフォリオ作品を紹介しています。公開サイトやGitHubリポジトリをぜひご覧ください。
         </p>
 
-        <div className="relative max-w-2xl">
-          <label htmlFor="portfolio-search" className="sr-only">
-            作品タイトル・制作者名・キーワードで検索
-          </label>
-          <span
-            aria-hidden="true"
-            className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50 z-10 pointer-events-none"
-          >
-            🔍
-          </span>
-          <input
-            id="portfolio-search"
-            type="search"
-            placeholder="タイトル・制作者・キーワードで検索..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-4 py-3.5 rounded-2xl glass-panel border border-white/40 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-bold"
-          />
-        </div>
+        <SearchInput
+          id="portfolio-search"
+          label="作品タイトル・制作者名・キーワードで検索"
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="タイトル・制作者・キーワードで検索..."
+          className="max-w-2xl"
+          inputClassName="py-3.5"
+        />
       </div>
 
       <div className="mb-4 text-sm font-bold opacity-70 flex justify-between items-center">

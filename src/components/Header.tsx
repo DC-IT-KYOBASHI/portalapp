@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { APP_CONFIG } from '../config'
+import { API_BASE_URL, APP_CONFIG } from '../config'
 
 /**
  * 【共通コンポーネント】 アプリ全画面共通ヘッダー
@@ -141,7 +141,9 @@ export default function Header() {
           
           {/* 裏側の管理画面へのリンク */}
           <a 
-            href="https://dcitex-kyobashi-se.joinus-dc-kyobashi.com/" 
+            href={API_BASE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-between transition-colors group"
           >
             <div className="flex items-center gap-3">

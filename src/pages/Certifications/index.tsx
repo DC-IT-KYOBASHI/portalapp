@@ -8,10 +8,8 @@ import type { CertificationData, CertificationsApiResponse } from '../../types'
 import { useApi } from '../../hooks/useApi'
 import { API_BASE_URL } from '../../config'
 import BackToHomeButton from '../../components/BackToHomeButton'
-
-function isSafeHttpUrl(url?: string): url is string {
-  return typeof url === 'string' && /^https?:\/\//i.test(url.trim())
-}
+import SearchInput from '../../components/SearchInput'
+import { isSafeHttpUrl } from '../../utils/url'
 
 function formatJapaneseDate(dateStr: string): string {
   const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(dateStr.trim())
@@ -165,25 +163,13 @@ export default function Certifications() {
             </span>
           </p>
 
-          <div className="relative">
-            <label htmlFor="cert-search" className="sr-only">
-              資格名やキーワードで検索
-            </label>
-            <span
-              aria-hidden="true"
-              className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50 z-10 pointer-events-none"
-            >
-              🔍
-            </span>
-            <input
-              id="cert-search"
-              type="search"
-              placeholder="例: ITパスポート、過去問道場、簿記、Python..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 rounded-2xl glass-panel border border-white/40 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-bold"
-            />
-          </div>
+          <SearchInput
+            id="cert-search"
+            label="資格名やキーワードで検索"
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="例: ITパスポート、過去問道場、簿記、Python..."
+          />
         </div>
 
         {/* 件数表示 */}

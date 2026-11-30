@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import WeatherWidget from '../../components/WeatherWidget'
+import { API_BASE_URL } from '../../config'
 
 interface PortalAppItem {
   title: string
@@ -132,7 +133,7 @@ export default function PortalHome() {
 
         {/* システム情報部 総合ポータル カード（常に最後尾に固定） */}
         <a
-          href="https://dcitex-kyobashi-se.joinus-dc-kyobashi.com/"
+          href={API_BASE_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="glass-panel rounded-3xl p-6 flex flex-col items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group border border-blue-500/30 dark:border-blue-500/20 bg-blue-500/5 relative overflow-hidden"
