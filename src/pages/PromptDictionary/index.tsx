@@ -2,8 +2,10 @@ import { useEffect, useState, useMemo } from 'react'
 import { promptCategories, type PromptCategory, initialPrompts } from './data/prompts'
 import type { PromptData } from '../../types'
 import { useApi } from '../../hooks/useApi'
+import { API_BASE_URL } from '../../config'
 import PromptModal from './components/PromptModal'
 import BackToHomeButton from '../../components/BackToHomeButton'
+import SearchInput from '../../components/SearchInput'
 
 export default function PromptDictionary() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -75,7 +77,7 @@ export default function PromptDictionary() {
               🤖 AIプロンプト逆引き辞典
             </h2>
             <a
-              href="https://dcitex-kyobashi-se.joinus-dc-kyobashi.com/?module=PromptDictionary"
+              href={`${API_BASE_URL}?module=PromptDictionary`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
@@ -87,21 +89,13 @@ export default function PromptDictionary() {
             やりたい事から、効果的なAIへの指示（プロンプト）を探せます。
           </p>
 
-          <div className="relative">
-            <span
-              aria-hidden="true"
-              className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50 z-10 pointer-events-none"
-            >
-              🔍
-            </span>
-            <input
-              type="text"
-              placeholder="例: 要約、エラーチェック、キャッチコピー..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 rounded-2xl glass-panel border border-white/40 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-bold"
-            />
-          </div>
+          <SearchInput
+            id="prompt-search"
+            label="プロンプトのタイトルや目的で検索"
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="例: 要約、エラーチェック、キャッチコピー..."
+          />
         </div>
 
         {/* 検索結果（カードグリッド） */}
