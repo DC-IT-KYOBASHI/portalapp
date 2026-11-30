@@ -171,7 +171,7 @@ export default function Certifications() {
             </label>
             <span
               aria-hidden="true"
-              className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50"
+              className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50 z-10 pointer-events-none"
             >
               🔍
             </span>

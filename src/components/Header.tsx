@@ -35,7 +35,7 @@ export default function Header() {
     { name: 'ホーム', path: '/', icon: '🏠' },
     { name: 'お天気・防災', path: '/weather', icon: '⛅' },
     { name: 'ポモドーロ', path: '/pomodoro', icon: '🍅' },
-    { name: 'プロンプト辞典', path: '/prompts', icon: '📖' },
+    { name: 'プロンプト辞典', path: '/prompts', icon: '🤖' },
     { name: '資格学習ナビ', path: '/certifications', icon: '🎓' },
     { name: 'エアレジCSV統合', href: `${import.meta.env.BASE_URL}airregi-csv/index.html`, icon: '🧾' },
     { name: 'ポートフォリオ一覧', path: '/portfolios', icon: '💼' },
@@ -53,27 +53,27 @@ export default function Header() {
 
   return (
     <header className="relative w-full mb-8 z-40">
-      <div className="glass-panel w-full flex justify-between items-center px-6 py-4 rounded-2xl">
+      <div className="glass-panel w-full flex justify-between items-center gap-2 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl">
         
         {/* 左側：サイトロゴとバージョン情報 */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <Link
             to="/"
-            className="text-xl md:text-2xl font-bold tracking-wider opacity-90 flex items-center gap-3 hover:opacity-100 transition-opacity"
+            className="text-base sm:text-xl md:text-2xl font-bold tracking-normal sm:tracking-wider opacity-90 flex items-center gap-2 sm:gap-3 hover:opacity-100 transition-opacity whitespace-nowrap"
           >
-            <span className="text-3xl">✨</span>
+            <span className="text-2xl sm:text-3xl shrink-0">✨</span>
             <span className="hidden sm:inline">
               {APP_CONFIG.PORTAL_NAME}
             </span>
             <span className="sm:hidden">DCITアプリ集</span>
           </Link>
-          <span className="bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300 text-xs font-bold px-2 py-1 rounded-full border border-teal-200 dark:border-teal-800">
+          <span className="shrink-0 whitespace-nowrap bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300 text-[11px] sm:text-xs font-bold px-2 py-0.5 sm:py-1 rounded-full border border-teal-200 dark:border-teal-800">
             {APP_CONFIG.VERSION}
           </span>
         </div>
 
         {/* 右側：ボタン類（PC・スマホ問わず常にハンバーガーメニューを表示） */}
-        <div className="flex gap-4 items-center">
+        <div className="flex gap-2 sm:gap-4 items-center shrink-0">
           
           {/* ダークモード切り替えボタン */}
           <button
@@ -145,7 +145,7 @@ export default function Header() {
             className="p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-between transition-colors group"
           >
             <div className="flex items-center gap-3">
-              <span className="text-xl group-hover:scale-110 transition-transform">🔒</span>
+              <span className="text-xl group-hover:scale-110 transition-transform">🏢</span>
               <span className="text-sm font-bold">システム情報部 総合ポータル</span>
             </div>
             <span className="text-[10px] bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded font-bold">

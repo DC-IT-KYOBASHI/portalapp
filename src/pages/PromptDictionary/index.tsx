@@ -88,7 +88,12 @@ export default function PromptDictionary() {
           </p>
 
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50">🔍</span>
+            <span
+              aria-hidden="true"
+              className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50 z-10 pointer-events-none"
+            >
+              🔍
+            </span>
             <input
               type="text"
               placeholder="例: 要約、エラーチェック、キャッチコピー..."
