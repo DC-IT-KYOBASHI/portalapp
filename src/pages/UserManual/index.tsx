@@ -2,10 +2,19 @@ import { Link } from 'react-router-dom'
 import BackToHomeButton from '../../components/BackToHomeButton'
 import { APP_CONFIG } from '../../config'
 
+interface QuickGuideItem {
+  id: string
+  need: string
+  icon: string
+  appName: string
+  badge?: string
+}
+
 interface AppGuideSection {
   id: string
   icon: string
   title: string
+  audienceTag?: string
   summary: string
   route?: string
   externalHref?: string
@@ -23,162 +32,179 @@ interface AppGuideSection {
 
 const baseManualImg = (file: string) => `${import.meta.env.BASE_URL}manual/${file}`
 
+const quickGuides: QuickGuideItem[] = [
+  { id: 'weather', need: '今日の天気・気圧・警報を確認したい', icon: '⛅', appName: 'お天気・気圧・防災情報' },
+  { id: 'pomodoro', need: '時間を区切って集中して作業したい', icon: '🍅', appName: 'ポモドーロタイマー' },
+  { id: 'prompts', need: 'AI（ChatGPT・Gemini等）への聞き方を探したい', icon: '🤖', appName: 'AIプロンプト逆引き辞典' },
+  { id: 'certifications', need: '資格の公式サイトや無料過去問を探したい', icon: '🎓', appName: '資格学習ナビ' },
+  { id: 'portfolios', need: '事業所のみんなが作った作品を見てみたい', icon: '💼', appName: 'ポートフォリオ一覧' },
+  { id: 'airregi', need: 'エアレジの売上CSVを1つにまとめたい', icon: '🧾', appName: 'エアレジCSV統合', badge: '経理・コンビニ担当向け' },
+  { id: 'feedback', need: '不具合を見つけた／改善アイデアを送りたい', icon: '📮', appName: '不具合報告・ご要望' },
+  { id: 'changelog', need: '最近のアップデート内容を知りたい', icon: '📝', appName: '更新履歴' },
+]
+
 const appGuides: AppGuideSection[] = [
   {
     id: 'weather',
     icon: '⛅',
     title: 'お天気・気圧・防災情報',
     summary:
-      '気象庁の公式オープンデータをもとに、大阪市の現在気温・気圧・湿度・風向風速、発令中の警報／注意報、時間別・週間天気予報を確認できます。体調管理や通勤時の確認に役立ちます。',
+      '気象庁の公式情報をもとに、大阪市の今の気温・気圧・湿度・風、出ている警報や注意報、これからの時間別・週間天気を確認できます。体調管理や通勤前のチェックに便利です。',
     route: '/weather',
     actionLabel: 'お天気・防災ページを開く',
     points: [
-      'ホーム上部のミニウィジェットから最新の気温・気圧・警報有無をひと目で確認できます。',
-      'ウィジェットをクリックすると詳細な実況・警報／注意報・週間予報画面へ移動します。',
+      'ホーム画面の上部にあるミニ天気欄を見るだけでも、気温・気圧・警報の有無がひと目で分かります。',
+      'ミニ天気欄の「詳細 →」またはカードを押すと、時間ごとの天気や週間予報まで詳しく確認できます。',
     ],
     screenshot: '03_weather.png',
     screenshotAlt: 'お天気・気圧・防災情報ページの画面',
-    caption: '大阪市のリアルタイム気象情報・警報／注意報・週間予報',
+    caption: '大阪市の今の天気・気圧・警報／注意報・週間予報をまとめて確認できます',
   },
   {
     id: 'pomodoro',
     icon: '🍅',
     title: 'ポモドーロタイマー',
     summary:
-      '「25分集中＋5分休憩」などのポモドーロ・テクニックを使って、複数タスクを並行管理できる作業タイマーです。就労訓練の模擬業務やタイムマネジメントに活用できます。',
+      '「25分集中して5分休む」のように時間を区切って取り組める作業タイマーです。複数の予定を並べて管理できるので、訓練課題や模擬業務の時間管理に役立ちます。',
     route: '/pomodoro',
     actionLabel: 'ポモドーロタイマーを開く',
     steps: [
-      '画面上部の「+ 追加」ボタンから新しいタスクカードを追加します。',
-      'タスク名を入力し、必要に応じて「⚙」ボタンから作業時間・休憩時間（分）を変更します。',
-      '「START」で計測開始、終了時はアラートでお知らせします。「RESET」で初期時間へ戻せます。',
+      '右上の「+ 追加」ボタンを押して、作業カードを増やします（不要なカードは「✕」で消せます）。',
+      '作業名を入力し、時間を変えたいときは「⚙」ボタンから作業時間・休憩時間（分）を調整します。',
+      '「START」でカウント開始、終了するとお知らせが出ます。「RESET」で元の時間に戻せます。',
     ],
     note: {
-      title: '🔒 データの保存先について',
-      body: 'タスク名や時間設定は、ご利用中の端末ブラウザ内（localStorage）にのみ保存され、外部サーバーへ送信されることはありません。',
+      title: '🔒 入力した作業内容の保存について',
+      body: '作業名や時間設定は、今お使いのパソコン／スマホのブラウザの中にだけ保存されます（外へ送信されません）。別のパソコンやシークレットウィンドウでは引き継がれません。',
     },
     screenshot: '04_pomodoro.png',
     screenshotAlt: 'ポモドーロタイマーの画面',
-    caption: '複数タスクを並行管理できるポモドーロタイマー',
+    caption: '複数の作業カードを並べて管理できる集中タイマー',
   },
   {
     id: 'prompts',
     icon: '🤖',
     title: 'AIプロンプト逆引き辞典',
     summary:
-      'ChatGPT や Gemini などの生成AIへ効果的に指示を出すためのプロンプト集です。「やりたいこと」から検索し、ワンクリックでコピーして活用できます。',
+      'ChatGPT や Gemini などのAIに「どうお願いすればいいか」をまとめたお手本集です。やりたいことから探して、ワンクリックでコピーしてそのまま使えます。',
     route: '/prompts',
     actionLabel: 'AIプロンプト逆引き辞典を開く',
     steps: [
-      '左側のカテゴリ（文章作成・コーディング・アイデア出し等）または検索欄にキーワードを入力して絞り込みます。',
-      '気になるカードをクリックすると、目的・プロンプト本文・解説の詳細画面が開きます。',
-      'コピーボタンで本文をコピーし、お使いの生成AIチャットへ貼り付けて利用してください。',
+      '左のカテゴリ（文章作成・コーディング等）を選ぶか、上の検索欄にキーワードを入れて探します。',
+      '使いたいカードをクリックすると、目的・そのまま使える文章・コツの画面が開きます。',
+      'コピーボタンを押して ChatGPT や Gemini などの入力欄に貼り付け、`[〇〇]` の部分を自分の内容に書き換えて送信します。',
     ],
     screenshot: '05_prompts.png',
     screenshotAlt: 'AIプロンプト逆引き辞典の画面',
-    caption: 'カテゴリ絞り込み・キーワード検索に対応したプロンプト辞典',
+    caption: 'カテゴリや検索欄から目的に合うAIへの指示文を探せます',
   },
   {
     id: 'certifications',
     icon: '🎓',
     title: '資格学習ナビ',
     summary:
-      'ITパスポート・基本情報技術者・日商簿記・MOS・Python3認定試験・G検定・DS検定などの公式概要ページ、受験申し込みページ、無料過去問・学習サイトを一覧でまとめています。',
+      'ITパスポート・基本情報技術者・日商簿記・MOS・Python3認定試験・G検定・DS検定などについて、公式サイト・受験申し込み先・無料で使える過去問サイトを1画面にまとめています。',
     route: '/certifications',
     actionLabel: '資格学習ナビを開く',
-    points: [
-      'ページ上部に「📅 YYYY年M月D日時点の情報です」と情報基準日が表示されます。最新の受験料・試験要項は必ず各資格の公式概要ページもあわせてご確認ください。',
-      'カード内の「🏛️ 公式概要」「📝 受験申し込み案内」「📚 無料学習・過去問サイト」ボタンから別タブで直接開けます。',
+    steps: [
+      '左の分野（IPA・情報処理、オフィス・事務・会計 など）または上の検索欄で資格を探します。',
+      'カードの「🏛️ 公式概要ページ」「📝 受験申し込み案内」「📚 無料学習・過去問サイト」を押すと新しいタブで開きます。',
+      '画面上部の「📅 〇年〇月〇日時点の情報です」を確認し、最新の受験料・日程は必ず公式ページでもご確認ください。',
     ],
     screenshot: '06_certifications.png',
     screenshotAlt: '資格学習ナビの画面',
-    caption: '分野別絞り込みと公式・申込・無料過去問サイトへのダイレクトリンク',
+    caption: '各資格の公式ページ・申込先・無料過去問サイトへそのまま移動できます',
   },
   {
     id: 'portfolios',
     icon: '💼',
     title: 'ポートフォリオ一覧',
     summary:
-      '事業所で制作したWebアプリやWebサイトなどのポートフォリオ作品を、サムネイル画像・概要・リンク付きで紹介しています。',
+      '事業所で制作したWebアプリやWebサイトなどの作品を、トップ画面の画像・紹介文・リンク付きで紹介しています。学習の参考や成果物の紹介にぜひご覧ください。',
     route: '/portfolios',
     actionLabel: 'ポートフォリオ一覧を開く',
     points: [
-      '検索欄に作品タイトル・制作者名・使用技術（React、PHP 等）を入力するとリアルタイムに絞り込めます。',
-      '各カードの「🌐 公開サイトを見る」「🐙 GitHubを見る」ボタンから作品を確認できます。',
-      'ご自身の作品を掲載したい場合は、ニックネーム／イニシャル表記の希望と公開URLを添えてシステム情報部または支援員までご相談ください。',
+      '上の検索欄に作品名・制作者名・使用技術（React、PHP など）を入れるとすぐに見つかります。',
+      '各カードの「🌐 公開サイトを見る」や「🐙 GitHubを見る」から実際の作品を確認できます。',
+      '自分の作品を載せたいときは、「作品名」「表示してほしいニックネーム（本名不可）」「公開URL」を添えてシステム情報部または支援員へご相談ください。',
     ],
     screenshot: '07_portfolios.png',
     screenshotAlt: 'ポートフォリオ一覧の画面',
-    caption: 'サムネイル・公開サイト・GitHubリンク付きのポートフォリオ紹介画面',
+    caption: '事業所で制作されたポートフォリオ作品を画像付きで紹介しています',
   },
   {
     id: 'airregi',
     icon: '🧾',
-    title: 'エアレジCSV統合（経理・オフィスコンビニ用）',
+    title: 'エアレジCSV統合',
+    audienceTag: '経理・オフィスコンビニ担当向け',
     summary:
-      '経理部・オフィスコンビニ業務向けに、エアレジから出力した複数の単日売上CSV（最大12ファイル）を日別統合CSVへ自動変換する専用ツールです。',
+      'エアレジから出した日ごとの売上CSVファイル（最大12ファイル）を、まとめて1つの日別CSVに変換する業務ツールです。※一般の訓練では使わなくて大丈夫です。',
     externalHref: `${import.meta.env.BASE_URL}airregi-csv/index.html`,
     actionLabel: 'エアレジCSV統合を開く（新しいタブ）',
     steps: [
-      'ホームまたはメニューから「🧾 エアレジCSV統合」を開きます（新しいタブで起動します）。',
-      'ファイル選択エリアへ単日売上CSVをドラッグ＆ドロップ（または選択）します。',
-      'プレビュー集計を確認し、「CSVを保存」ボタンから統合済みファイルをダウンロードします。',
-      '作業終了後は左上の「← ポータルトップへ戻る」からホームへ戻れます。',
+      'ホームまたはメニューから「🧾 エアレジCSV統合」を開きます（新しいタブで開きます）。',
+      '画面のファイル選択エリアに、まとめたい単日CSVファイルをドラッグ＆ドロップ（または選択）します。',
+      '画面に表示された集計結果を確認し、「CSVを保存」ボタンを押してダウンロードします。',
+      '終わったら左上の「← ポータルトップへ戻る」からホーム画面へ戻れます。',
     ],
     note: {
-      title: '🛡️ プライバシー保護（ブラウザ内完結）',
-      body: '選択したCSVデータはブラウザのメモリ内だけで処理され、外部サーバーへの送信やブラウザ保存は一切行われません。',
+      title: '🛡️ 安心設計（パソコンの中だけで処理）',
+      body: '選んだCSVファイルの中身は、お使いのパソコンのブラウザ内だけで変換されます。インターネット上へ送信されたり、サーバーへ保存されたりすることは一切ありません。',
     },
     screenshot: '08_airregi_csv.png',
     screenshotAlt: 'エアレジCSV統合ツールの画面',
-    caption: 'ブラウザ内のみで完結するエアレジ売上CSV統合ツール',
+    caption: '選んだCSVをパソコンの中だけで安全に1ファイルへまとめられます',
   },
   {
     id: 'feedback',
     icon: '📮',
     title: '不具合報告・ご要望',
     summary:
-      'アプリの不具合を見つけた場合や「こんな機能が欲しい」というアイデアがある場合に、システム情報部へ直接送信できるフォームです。',
+      '「ボタンが動かない」「表示が崩れている」といった不具合の連絡や、「こんな機能があると嬉しい」というご要望をシステム情報部へ直接送れるフォームです。',
     route: '/feedback',
     actionLabel: '不具合報告・ご要望を開く',
     steps: [
-      '「🐛 不具合の報告」または「💡 機能のご要望」を選択します。',
-      '件名（タイトル）と詳細内容を入力し、「システム情報部へ送信する」をクリックします。',
+      '「🐛 不具合の報告」または「💡 機能のご要望」のどちらかを選びます。',
+      '件名（タイトル）と詳しい内容を入力し、「システム情報部へ送信する」を押します。',
     ],
+    note: {
+      title: '📝 送信時のお願い',
+      body: 'お名前・連絡先・パスワードなどの個人情報や機密情報は書かずに送信してください。送られた内容はシステム情報部が確認します。',
+    },
     screenshot: '09_feedback.png',
     screenshotAlt: '不具合報告・ご要望フォームの画面',
-    caption: '不具合や改善要望をシステム情報部へ直接送れるフォーム',
+    caption: '不具合の連絡や新機能のアイデアを気軽に送れます',
   },
   {
     id: 'changelog',
     icon: '📝',
     title: '更新履歴',
     summary:
-      'ポータルサイトに追加された新機能や改善・不具合修正の履歴をバージョン別（vX.Y.Z）に時系列で確認できます。右上のメニュー（☰）からいつでも開けます。',
+      'ポータルサイトに新しく追加された機能や改善内容を、バージョンごとに新しい順で確認できます。右上のメニュー（☰）からいつでも開けます。',
     route: '/changelog',
     actionLabel: '更新履歴を開く',
     screenshot: '10_changelog.png',
     screenshotAlt: '更新履歴ページの画面',
-    caption: 'バージョンごとのアップデート履歴タイムライン',
+    caption: 'いつ何が新しくなったかを新しい順で確認できます',
   },
 ]
 
 const faqItems = [
   {
-    q: '「内部NW専用」と書かれたボタンを押したらエラー（403 Forbidden）が表示されました',
-    a: '「内部NW専用」のリンクは支援員・システム情報部向けの管理画面です。一般利用時は使用しませんので、ブラウザの戻るボタンまたはポータルURLからホーム画面へ戻ってください。',
+    q: '「内部NW専用」と赤い枠が付いたボタンを押したら「アクセスできません（403）」と出ました',
+    a: '「内部NW専用」と書かれたボタンは、事業所の支援員・システム情報部だけが使う管理画面への入口です。一般の利用では使わないため、ブラウザの「戻る」ボタンで元の画面へ戻ってください。',
   },
   {
-    q: '画面の表示が古い・修正が反映されていないように見えます',
-    a: 'ブラウザに古いキャッシュが残っている場合があります。PCの場合は「Ctrl + F5」（Macは Cmd + Shift + R）で再読み込みをお試しください。',
+    q: '画面の表示が古いままだったり、修正が反映されていないように見えます',
+    a: 'ブラウザに古い画面データが残っていることがあります。パソコンの場合はキーボードの「Ctrl」キーを押しながら「F5」キーを押してください（Macは Command + Shift + R、スマホは画面を下に引っ張って再読み込み）。',
   },
   {
-    q: '「サーバーとの通信に失敗したため、アプリ内蔵の標準データを表示しています」と出ました',
-    a: '一時的な通信障害やメンテナンス中でも最低限の情報を閲覧できるよう、アプリ内蔵の標準データを自動表示する仕組みです。少し時間をおいてから再読み込みしてください。',
+    q: '画面の上部に「サーバーとの通信に失敗したため、アプリ内蔵の標準データを表示しています」と出ました',
+    a: 'サーバーが一時的に混雑しているときやメンテナンス中でも閲覧できるよう、標準データを自動で表示する安心機能です。そのまま閲覧して問題ありません（少し時間をおいて再読み込みすると最新情報に戻ります）。',
   },
   {
-    q: '自分のポートフォリオを掲載したい・アプリの使い方を相談したいときは？',
-    a: 'ポータル内の「📮 不具合報告・ご要望」フォームから送信いただくか、事業所のシステム情報部・支援員までお気軽にお声がけください。',
+    q: '自分のポートフォリオを載せたいときや、使い方が分からないときはどうすればいいですか？',
+    a: 'ポータル内の「📮 不具合報告・ご要望」フォームから送るか、事業所のシステム情報部メンバー・支援員までお気軽にお声がけください。',
   },
 ]
 
@@ -193,7 +219,7 @@ export default function UserManual() {
   return (
     <div className="w-full animation-fade-in pb-12 space-y-10">
       {/* ヘッダー */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         <BackToHomeButton className="mb-2" />
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -201,45 +227,59 @@ export default function UserManual() {
               📘 使い方マニュアル
             </h1>
             <p className="opacity-75 mt-2 leading-relaxed">
-              {APP_CONFIG.PORTAL_NAME}（{APP_CONFIG.VERSION}）の基本操作と各アプリの使い方を画面付きで解説しています。
+              {APP_CONFIG.PORTAL_NAME}（{APP_CONFIG.VERSION}）の使い方を、実際の画面付きでわかりやすくまとめています。アカウント登録やログインは不要です。
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 w-fit shrink-0">
-            利用者向けガイド（ログイン不要）
+            利用者向け・ログイン不要
           </span>
         </div>
 
-        {/* 目次ナビゲーション */}
+        {/* やりたいことから探す（早見表） */}
         <nav
-          aria-label="マニュアル目次"
-          className="glass-panel rounded-3xl p-5 border border-white/40 dark:border-white/10"
+          aria-label="やりたいことから探す早見表"
+          className="glass-panel rounded-3xl p-5 sm:p-6 border border-white/40 dark:border-white/10 space-y-4"
         >
-          <p className="text-xs font-bold opacity-60 mb-3 tracking-wider">📑 目次（クリックで該当セクションへ移動）</p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => scrollToSection('manual-basics')}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
-            >
-              ✨ 基本操作
-            </button>
-            {appGuides.map((sec) => (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p className="text-sm font-black tracking-tight">🧭 やりたいことから探す（クリックで説明へ移動）</p>
+            <div className="flex flex-wrap gap-2">
               <button
-                key={sec.id}
                 type="button"
-                onClick={() => scrollToSection(`manual-${sec.id}`)}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
+                onClick={() => scrollToSection('manual-basics')}
+                className="px-3 py-1 rounded-xl text-xs font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20 transition-colors"
               >
-                {sec.icon} {sec.title.replace('（経理・オフィスコンビニ用）', '')}
+                ✨ まず基本操作を見る
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('manual-faq')}
+                className="px-3 py-1 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 transition-colors"
+              >
+                ❓ 困ったとき（FAQ）
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {quickGuides.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(`manual-${item.id}`)}
+                className="text-left p-3 rounded-2xl bg-black/5 dark:bg-white/5 hover:bg-blue-500/10 border border-transparent hover:border-blue-500/20 transition-colors flex items-center justify-between gap-3 group"
+              >
+                <span className="text-xs sm:text-sm opacity-85 leading-snug">{item.need}</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300 shrink-0">
+                  <span aria-hidden="true">{item.icon}</span>
+                  <span>{item.appName}</span>
+                  {item.badge && (
+                    <span className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-700 dark:text-orange-300">
+                      担当用
+                    </span>
+                  )}
+                </span>
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => scrollToSection('manual-faq')}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
-            >
-              ❓ よくある質問
-            </button>
           </div>
         </nav>
       </div>
@@ -250,9 +290,9 @@ export default function UserManual() {
         className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/40 dark:border-white/10 space-y-6 scroll-mt-6"
       >
         <div>
-          <h2 className="text-2xl font-black tracking-tight mb-2">1. 画面の基本構成と共通操作</h2>
+          <h2 className="text-2xl font-black tracking-tight mb-2">1. 画面の見方と基本操作</h2>
           <p className="text-sm opacity-80 leading-relaxed">
-            PC・スマートフォンどちらのブラウザからもログイン不要で利用できます。よく使う方はブラウザのブックマーク（お気に入り）へ登録しておくと便利です。
+            パソコンでもスマートフォンでも同じURLから使えます。よく使う方はブラウザの「お気に入り（ブックマーク）」へ登録しておくとすぐ開けます。
           </p>
         </div>
 
@@ -268,7 +308,7 @@ export default function UserManual() {
               className="w-full h-auto rounded-2xl border border-black/10 dark:border-white/15 shadow-sm bg-white"
             />
             <figcaption className="text-xs opacity-65 text-center">
-              ポータルホーム画面（お天気ミニウィジェットと各アプリ一覧）
+              ポータルホーム画面（上の天気欄と各アプリのカードが並んでいます）
             </figcaption>
           </figure>
 
@@ -283,27 +323,27 @@ export default function UserManual() {
               className="w-full h-auto rounded-2xl border border-black/10 dark:border-white/15 shadow-sm bg-white"
             />
             <figcaption className="text-xs opacity-65 text-center">
-              右上の「☰」ボタンから全画面へ素早く移動できます
+              右上の「☰」ボタンを押すと、すべての画面へすぐ移動できます
             </figcaption>
           </figure>
         </div>
 
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
           <li className="p-4 rounded-2xl bg-black/5 dark:bg-white/5">
-            <strong className="block mb-1">✨ ロゴクリックでホームへ</strong>
-            <span className="opacity-80">左上のタイトルをクリックすると、どの画面からでもトップへ戻れます。</span>
+            <strong className="block mb-1">✨ タイトルを押すとホームに戻る</strong>
+            <span className="opacity-80">左上の「DCITエキスパート京橋オフィス アプリ集」を押すと、いつでもトップ画面へ戻れます。</span>
           </li>
           <li className="p-4 rounded-2xl bg-black/5 dark:bg-white/5">
-            <strong className="block mb-1">🌙 / ☀️ ダークモード切替</strong>
-            <span className="opacity-80">画面の明るさに合わせてライト表示とダーク表示をワンクリックで切り替えられます。</span>
+            <strong className="block mb-1">🌙 / ☀️ 画面の明るさ（ダークモード）切替</strong>
+            <span className="opacity-80">目が疲れにくい暗い画面（ダークモード）と明るい画面をワンクリックで切り替えられます。</span>
           </li>
           <li className="p-4 rounded-2xl bg-black/5 dark:bg-white/5">
-            <strong className="block mb-1">☰ ナビゲーションメニュー</strong>
-            <span className="opacity-80">ホーム・全アプリ・更新履歴へいつでも直接ジャンプできます。</span>
+            <strong className="block mb-1">☰ メニューから全画面へジャンプ</strong>
+            <span className="opacity-80">ホーム画面に戻らなくても、メニューから別のアプリや「📝 更新履歴」へ直接移動できます。</span>
           </li>
           <li className="p-4 rounded-2xl bg-black/5 dark:bg-white/5">
-            <strong className="block mb-1">← ホームに戻る / ↑ トップへ</strong>
-            <span className="opacity-80">各画面の左上に戻りリンク、スクロール時は右下にトップへ戻るボタンが出ます。</span>
+            <strong className="block mb-1">← ホームに戻る ／ 右下の ↑ ボタン</strong>
+            <span className="opacity-80">各画面の左上からホームへ戻れます。ページを下にスクロールすると、右下に一番上へ戻るボタンが出ます。</span>
           </li>
         </ul>
       </section>
@@ -319,12 +359,19 @@ export default function UserManual() {
             className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/40 dark:border-white/10 space-y-5 scroll-mt-6"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/10 dark:border-white/10 pb-4">
-              <h3 className="text-xl font-black flex items-center gap-2.5">
-                <span aria-hidden="true" className="text-2xl">
-                  {sec.icon}
-                </span>
-                <span>{sec.title}</span>
-              </h3>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="text-xl font-black flex items-center gap-2.5">
+                  <span aria-hidden="true" className="text-2xl">
+                    {sec.icon}
+                  </span>
+                  <span>{sec.title}</span>
+                </h3>
+                {sec.audienceTag && (
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-500/20">
+                    {sec.audienceTag}
+                  </span>
+                )}
+              </div>
               {sec.route && sec.actionLabel && (
                 <Link
                   to={sec.route}
@@ -350,7 +397,7 @@ export default function UserManual() {
                 <p className="text-sm opacity-85 leading-relaxed">{sec.summary}</p>
 
                 {sec.steps && (
-                  <ol className="space-y-2 text-sm">
+                  <ol className="space-y-2.5 text-sm">
                     {sec.steps.map((step, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
                         <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300 text-xs font-black shrink-0 mt-0.5">
@@ -402,7 +449,7 @@ export default function UserManual() {
         className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/40 dark:border-white/10 space-y-4 scroll-mt-6"
       >
         <h2 id="manual-faq-heading" className="text-2xl font-black tracking-tight">
-          3. よくある質問（FAQ）
+          3. 困ったとき・よくある質問（FAQ）
         </h2>
         <div className="space-y-3">
           {faqItems.map((item, idx) => (
