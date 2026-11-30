@@ -4,6 +4,7 @@ import PomodoroTimer from './pages/PomodoroTimer'
 import PromptDictionary from './pages/PromptDictionary'
 import Certifications from './pages/Certifications'
 import Portfolios from './pages/Portfolios'
+import UserManual from './pages/UserManual'
 import FeedbackForm from './pages/FeedbackForm'
 import Changelog from './pages/Changelog'
 import Weather from './pages/Weather'
@@ -39,6 +40,7 @@ function App() {
           <Route path="/prompts" element={<PromptDictionary />} />
           <Route path="/certifications" element={<Certifications />} />
           <Route path="/portfolios" element={<Portfolios />} />
+          <Route path="/manual" element={<UserManual />} />
           <Route path="/feedback" element={<FeedbackForm />} />
           <Route path="/changelog" element={<Changelog />} />
         </Routes>
