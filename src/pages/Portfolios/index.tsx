@@ -74,14 +74,14 @@ export default function Portfolios() {
           </label>
           <span
             aria-hidden="true"
-            className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50"
+            className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50 z-10 pointer-events-none"
           >
             🔍
           </span>
           <input
             id="portfolio-search"
             type="search"
-            placeholder="例: アプリ名、制作者名、React、業務ツール..."
+            placeholder="タイトル・制作者・キーワードで検索..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-12 pr-4 py-3.5 rounded-2xl glass-panel border border-white/40 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-bold"
