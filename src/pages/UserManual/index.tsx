@@ -229,6 +229,12 @@ export default function UserManual() {
             <p className="opacity-75 mt-2 leading-relaxed">
               {APP_CONFIG.PORTAL_NAME}（{APP_CONFIG.VERSION}）の使い方を、実際の画面付きでわかりやすくまとめています。アカウント登録やログインは不要です。
             </p>
+            <p className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/20 opacity-85 mt-3">
+              <span aria-hidden="true">📅</span>
+              <span>
+                2026年12月1日時点の内容です（機能の追加・改善にあわせて、画面や内容は随時更新されます）
+              </span>
+            </p>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 w-fit shrink-0">
             利用者向け・ログイン不要
