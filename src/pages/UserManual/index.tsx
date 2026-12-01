@@ -85,6 +85,7 @@ export default function UserManual() {
 
   const totalMatches =
     (showBasics ? 1 : 0) + filteredGuides.length + filteredFaqItems.length
+  const userManualPdfUrl = `${import.meta.env.BASE_URL}manual/01_portal_user_manual.pdf`
 
   return (
     <div className="w-full animation-fade-in pb-12 space-y-10">
@@ -111,6 +112,29 @@ export default function UserManual() {
           <span className="inline-flex items-center gap-1.5 text-sm font-bold px-3.5 py-1.5 rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 w-fit shrink-0">
             利用者向け・ログイン不要
           </span>
+        </div>
+
+        {/* PDF版マニュアル閲覧案内 */}
+        <div className="glass-panel rounded-2xl p-4 sm:p-5 border border-blue-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span aria-hidden="true">📄</span>
+              <span>PDF版マニュアル（印刷・保存用）</span>
+            </p>
+            <p className="text-sm text-body leading-relaxed">
+              このページと同じ内容を、印刷やオフライン確認に便利なPDF形式でも閲覧できます。
+            </p>
+          </div>
+          <a
+            href={userManualPdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors shrink-0"
+          >
+            <span aria-hidden="true">📄</span>
+            <span>PDF版マニュアルを開く（PDF・別タブ）</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
         {/* マニュアル内キーワード検索 */}
