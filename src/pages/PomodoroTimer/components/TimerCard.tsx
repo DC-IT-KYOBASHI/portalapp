@@ -161,29 +161,29 @@ export const TimerCard: React.FC<TimerCardProps> = ({ data, onDelete, onUpdate }
 
           <div className="flex w-full space-x-4">
             <div className="flex-1">
-              <label className="block text-xs opacity-70 mb-1">集中時間</label>
+              <label className="block text-sm font-bold text-muted mb-1">集中時間</label>
               <input
                 type="number"
                 min="1"
                 value={editWorkMinutes}
                 onChange={(e) => setEditWorkMinutes(Number(e.target.value))}
-                className="w-full bg-white/40 dark:bg-black/30 border border-white/30 dark:border-gray-600 rounded-lg px-3 py-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full text-base bg-white/60 dark:bg-black/30 border border-slate-300 dark:border-gray-600 rounded-lg px-3 py-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
             </div>
             <div className="flex-1">
-              <label className="block text-xs opacity-70 mb-1">休憩時間</label>
+              <label className="block text-sm font-bold text-muted mb-1">休憩時間</label>
               <input
                 type="number"
                 min="1"
                 value={editBreakMinutes}
                 onChange={(e) => setEditBreakMinutes(Number(e.target.value))}
-                className="w-full bg-white/40 dark:bg-black/30 border border-white/30 dark:border-gray-600 rounded-lg px-3 py-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full text-base bg-white/60 dark:bg-black/30 border border-slate-300 dark:border-gray-600 rounded-lg px-3 py-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
             </div>
           </div>
           <button
             onClick={handleSaveConfig}
-            className="w-full py-2 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition-colors shadow-md mt-4"
+            className="w-full py-2.5 text-base bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition-colors shadow-md mt-4"
           >
             保存する
           </button>
@@ -198,21 +198,21 @@ export const TimerCard: React.FC<TimerCardProps> = ({ data, onDelete, onUpdate }
               placeholder="タスクを入力..."
               value={data.taskName}
               onChange={(e) => onUpdate(data.id, { ...data, taskName: e.target.value })}
-              className="w-full bg-white/40 dark:bg-black/30 border border-white/30 dark:border-gray-600 rounded-xl px-4 py-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-slate-500 dark:placeholder-slate-400 font-medium transition-all text-sm"
+              className="w-full bg-white/60 dark:bg-black/30 border border-slate-300 dark:border-gray-600 rounded-xl px-4 py-2.5 text-center focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder:text-slate-500 dark:placeholder:text-slate-400 font-medium transition-all text-base"
             />
           </div>
 
           {/* モード切替タブ */}
-          <div className="flex bg-black/5 dark:bg-white/5 rounded-full p-1 text-xs w-full">
+          <div className="flex bg-black/5 dark:bg-white/5 rounded-full p-1 text-sm w-full">
             <button
               onClick={() => !isWorkMode && switchMode(true)}
-              className={`flex-1 py-1.5 rounded-full font-bold transition-all ${isWorkMode ? 'bg-white dark:bg-slate-700 shadow shadow-black/10' : 'opacity-60 hover:opacity-100'}`}
+              className={`flex-1 py-1.5 rounded-full font-bold transition-all ${isWorkMode ? 'bg-white dark:bg-slate-700 shadow shadow-black/10' : 'text-muted hover:text-body'}`}
             >
               集中 ({data.workMinutes}分)
             </button>
             <button
               onClick={() => isWorkMode && switchMode(false)}
-              className={`flex-1 py-1.5 rounded-full font-bold transition-all ${!isWorkMode ? 'bg-white dark:bg-slate-700 shadow shadow-black/10' : 'opacity-60 hover:opacity-100'}`}
+              className={`flex-1 py-1.5 rounded-full font-bold transition-all ${!isWorkMode ? 'bg-white dark:bg-slate-700 shadow shadow-black/10' : 'text-muted hover:text-body'}`}
             >
               休憩 ({data.breakMinutes}分)
             </button>
@@ -227,13 +227,13 @@ export const TimerCard: React.FC<TimerCardProps> = ({ data, onDelete, onUpdate }
           <div className="flex space-x-3 w-full">
             <button
               onClick={toggleTimer}
-              className={`flex-[2] py-3 rounded-2xl font-bold text-sm shadow-md hover:-translate-y-0.5 transition-all text-white ${isActive ? 'bg-red-500/90 hover:bg-red-500' : 'bg-blue-600/90 hover:bg-blue-600'}`}
+              className={`flex-[2] py-3 rounded-2xl font-bold text-base shadow-md hover:-translate-y-0.5 transition-all text-white ${isActive ? 'bg-red-500/90 hover:bg-red-500' : 'bg-blue-600/90 hover:bg-blue-600'}`}
             >
               {isActive ? 'PAUSE' : 'START'}
             </button>
             <button
               onClick={resetTimer}
-              className="flex-1 py-3 rounded-2xl font-bold text-sm bg-slate-200/50 hover:bg-slate-200 dark:bg-slate-700/50 dark:hover:bg-slate-700 shadow transition-all"
+              className="flex-1 py-3 rounded-2xl font-bold text-base bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-700/70 dark:hover:bg-slate-700 shadow transition-all"
             >
               RESET
             </button>

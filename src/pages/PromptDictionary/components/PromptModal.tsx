@@ -44,36 +44,36 @@ export default function PromptModal({ prompt, onClose }: PromptModalProps) {
         <div className="overflow-y-auto pr-2 flex-1 space-y-6">
           {/* 目的 */}
           <div>
-            <h3 className="text-sm font-bold opacity-70 mb-2">🎯 やりたい事（目的）</h3>
-            <p className="text-slate-800 dark:text-slate-200">{prompt.goal}</p>
+            <h3 className="text-sm font-bold text-muted mb-2">🎯 やりたい事（目的）</h3>
+            <p className="text-base text-body leading-relaxed">{prompt.goal}</p>
           </div>
 
           {/* プロンプト本体 */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <h3 className="text-sm font-bold opacity-70">📝 プロンプト文</h3>
+              <h3 className="text-sm font-bold text-muted">📝 プロンプト文</h3>
               <button
                 onClick={handleCopy}
-                className={`text-xs px-3 py-1 rounded-full font-bold transition-colors ${
+                className={`text-sm px-3.5 py-1.5 rounded-full font-bold transition-colors ${
                   copied
-                    ? 'bg-green-500 text-white'
-                    : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20'
+                    ? 'bg-green-600 text-white'
+                    : 'bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20'
                 }`}
               >
                 {copied ? '✓ コピーしました' : '📋 コピーする'}
               </button>
             </div>
-            <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-sm whitespace-pre-wrap">
+            <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-base leading-relaxed whitespace-pre-wrap">
               {prompt.prompt}
             </div>
           </div>
 
           {/* 解説 */}
           <div>
-            <h3 className="text-sm font-bold opacity-70 mb-2">
+            <h3 className="text-sm font-bold text-muted mb-2">
               💡 なぜこの書き方が良いのか（解説）
             </h3>
-            <p className="text-slate-800 dark:text-slate-200 bg-yellow-500/10 p-4 rounded-xl border border-yellow-500/20">
+            <p className="text-base text-body leading-relaxed bg-yellow-500/10 p-4 rounded-xl border border-yellow-500/25">
               {prompt.explanation}
             </p>
           </div>

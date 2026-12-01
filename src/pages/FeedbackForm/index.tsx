@@ -32,10 +32,10 @@ export default function FeedbackForm() {
     <div className="w-full animation-fade-in flex flex-col max-w-3xl mx-auto">
       <div className="mb-8">
         <BackToHomeButton />
-        <h2 className="text-2xl font-black tracking-tight flex items-center gap-2">
+        <h2 className="text-3xl font-black tracking-tight flex items-center gap-2.5">
           📮 不具合報告・ご要望
         </h2>
-        <p className="text-sm opacity-70 mt-2 leading-relaxed">
+        <p className="text-base text-body mt-2 leading-relaxed">
           システム情報部へのアプリに関する不具合の報告や、新しい機能の要望などをお送りください。
           <br />
           頂いた内容はメンバーが確認し、今後の開発・改善の参考にさせていただきます。
@@ -70,12 +70,12 @@ export default function FeedbackForm() {
             )}
 
             <div>
-              <label className="block text-sm font-bold mb-2 opacity-80">
+              <label className="block text-base font-bold mb-2 text-body">
                 送信の種類 <span className="text-red-500">*</span>
               </label>
               <div className="flex gap-4">
                 <label
-                  className={`flex-1 flex items-center justify-center gap-2 p-3 border rounded-xl cursor-pointer transition-all ${type === 'bug' ? 'bg-red-500/10 border-red-500 text-red-700 dark:text-red-400 font-bold' : 'border-slate-300 dark:border-slate-600 opacity-70 hover:opacity-100'}`}
+                  className={`flex-1 flex items-center justify-center gap-2 p-3.5 text-base border rounded-xl cursor-pointer transition-all ${type === 'bug' ? 'bg-red-500/10 border-red-500 text-red-700 dark:text-red-300 font-bold' : 'border-slate-300 dark:border-slate-600 text-muted hover:text-body'}`}
                 >
                   <input
                     type="radio"
@@ -88,7 +88,7 @@ export default function FeedbackForm() {
                   <span>🐛 不具合の報告</span>
                 </label>
                 <label
-                  className={`flex-1 flex items-center justify-center gap-2 p-3 border rounded-xl cursor-pointer transition-all ${type === 'feature' ? 'bg-blue-500/10 border-blue-500 text-blue-700 dark:text-blue-400 font-bold' : 'border-slate-300 dark:border-slate-600 opacity-70 hover:opacity-100'}`}
+                  className={`flex-1 flex items-center justify-center gap-2 p-3.5 text-base border rounded-xl cursor-pointer transition-all ${type === 'feature' ? 'bg-blue-500/10 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'border-slate-300 dark:border-slate-600 text-muted hover:text-body'}`}
                 >
                   <input
                     type="radio"
@@ -104,7 +104,7 @@ export default function FeedbackForm() {
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-2 opacity-80">
+              <label className="block text-base font-bold mb-2 text-body">
                 タイトル <span className="text-red-500">*</span>
               </label>
               <input
@@ -117,12 +117,12 @@ export default function FeedbackForm() {
                     ? '例: タイマーが動かなくなった'
                     : '例: ダークモードの色をもっと暗くしてほしい'
                 }
-                className="w-full p-3 rounded-xl bg-white/50 dark:bg-black/20 border border-slate-300 dark:border-slate-600 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                className="w-full p-3.5 text-base rounded-xl bg-white/70 dark:bg-black/25 border border-slate-300 dark:border-slate-600 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-slate-500 dark:placeholder:text-slate-400"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-2 opacity-80">
+              <label className="block text-base font-bold mb-2 text-body">
                 詳細な内容 <span className="text-red-500">*</span>
               </label>
               <textarea
@@ -135,7 +135,7 @@ export default function FeedbackForm() {
                     ? '発生した画面や、どのような操作をしたか詳しく教えてください。'
                     : 'どのような機能が欲しいか、なぜ欲しいのか教えてください。'
                 }
-                className="w-full p-3 rounded-xl bg-white/50 dark:bg-black/20 border border-slate-300 dark:border-slate-600 focus:ring-2 focus:ring-blue-500 outline-none transition-all resize-y"
+                className="w-full p-3.5 text-base rounded-xl bg-white/70 dark:bg-black/25 border border-slate-300 dark:border-slate-600 focus:ring-2 focus:ring-blue-500 outline-none transition-all resize-y placeholder:text-slate-500 dark:placeholder:text-slate-400"
               />
             </div>
 

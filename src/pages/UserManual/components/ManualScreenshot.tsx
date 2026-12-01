@@ -37,7 +37,7 @@ export default function ManualScreenshot({
           <span aria-hidden="true" className="text-3xl">
             🖼️
           </span>
-          <span className="text-xs font-bold">画面キャプチャを読み込めませんでした</span>
+          <span className="text-sm font-bold">画面キャプチャを読み込めませんでした</span>
         </div>
       ) : (
         <img
@@ -52,7 +52,7 @@ export default function ManualScreenshot({
           className="w-full h-auto rounded-2xl border border-black/10 dark:border-white/15 shadow-sm bg-white"
         />
       )}
-      <figcaption className="text-xs opacity-65 text-center">{caption}</figcaption>
+      <figcaption className="text-sm text-muted text-center">{caption}</figcaption>
     </figure>
   )
 }

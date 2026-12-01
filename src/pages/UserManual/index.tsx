@@ -96,11 +96,11 @@ export default function UserManual() {
             <h1 className="text-3xl font-black tracking-tight flex items-center gap-3">
               📘 使い方マニュアル
             </h1>
-            <p className="opacity-75 mt-2 leading-relaxed">
+            <p className="text-base text-body mt-2 leading-relaxed">
               {APP_CONFIG.PORTAL_NAME}（{APP_CONFIG.VERSION}
               ）の使い方を、実際の画面付きでわかりやすくまとめています。アカウント登録やログインは不要です。
             </p>
-            <p className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/20 opacity-85 mt-3">
+            <p className="inline-flex items-center gap-2 text-sm font-bold px-3.5 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/20 text-body mt-3">
               <span aria-hidden="true">📅</span>
               <span>
                 {formatJapaneseDate(MANUAL_UPDATED_AT)}
@@ -108,7 +108,7 @@ export default function UserManual() {
               </span>
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 w-fit shrink-0">
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold px-3.5 py-1.5 rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 w-fit shrink-0">
             利用者向け・ログイン不要
           </span>
         </div>
@@ -126,7 +126,7 @@ export default function UserManual() {
             <div
               role="status"
               aria-live="polite"
-              className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-bold opacity-80"
+              className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm font-bold text-muted"
             >
               <span>
                 「{searchQuery.trim()}」の検索結果：基本操作 {showBasics ? 1 : 0} 件 ／ アプリ{' '}
@@ -135,7 +135,7 @@ export default function UserManual() {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-blue-700 dark:text-blue-300 transition-colors"
+                className="px-3 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-blue-700 dark:text-blue-300 transition-colors"
               >
                 ✕ 検索をクリア
               </button>
@@ -147,24 +147,24 @@ export default function UserManual() {
         {!isSearching && (
           <nav
             aria-label="やりたいことから探す早見表"
-            className="glass-panel rounded-3xl p-5 sm:p-6 border border-white/40 dark:border-white/10 space-y-4"
+            className="glass-panel rounded-3xl p-5 sm:p-6 border border-white/50 dark:border-white/15 space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <p className="text-sm font-black tracking-tight">
+              <p className="text-base font-bold tracking-tight">
                 🧭 やりたいことから探す（クリックで説明へ移動）
               </p>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => scrollToSection('manual-basics')}
-                  className="px-3 py-1 rounded-xl text-xs font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20 transition-colors"
+                  className="px-3.5 py-1.5 rounded-xl text-sm font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20 transition-colors"
                 >
                   ✨ まず基本操作を見る
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollToSection('manual-faq')}
-                  className="px-3 py-1 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 transition-colors"
+                  className="px-3.5 py-1.5 rounded-xl text-sm font-bold bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 transition-colors"
                 >
                   ❓ 困ったとき（FAQ）
                 </button>
@@ -177,16 +177,16 @@ export default function UserManual() {
                   key={item.id}
                   type="button"
                   onClick={() => scrollToSection(`manual-${item.id}`)}
-                  className="text-left p-3 rounded-2xl bg-black/5 dark:bg-white/5 hover:bg-blue-500/10 border border-transparent hover:border-blue-500/20 transition-colors flex items-center justify-between gap-3 group"
+                  className="text-left p-3.5 rounded-2xl bg-black/5 dark:bg-white/5 hover:bg-blue-500/10 border border-transparent hover:border-blue-500/20 transition-colors flex items-center justify-between gap-3 group"
                 >
-                  <span className="text-xs sm:text-sm opacity-85 leading-snug">
+                  <span className="text-sm sm:text-base text-body leading-snug">
                     {item.quickNeed}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300 shrink-0">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 dark:text-blue-300 shrink-0">
                     <span aria-hidden="true">{item.icon}</span>
                     <span>{item.title}</span>
                     {item.quickBadge && (
-                      <span className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-700 dark:text-orange-300">
+                      <span className="hidden sm:inline text-xs px-2 py-0.5 rounded bg-orange-500/15 text-orange-700 dark:text-orange-300">
                         {item.quickBadge}
                       </span>
                     )}
@@ -200,20 +200,20 @@ export default function UserManual() {
 
       {/* 検索結果が0件の場合 */}
       {isSearching && totalMatches === 0 ? (
-        <div className="glass-panel rounded-3xl p-10 text-center space-y-4 border border-white/40 dark:border-white/10">
+        <div className="glass-panel rounded-3xl p-10 text-center space-y-4 border border-white/50 dark:border-white/15">
           <span aria-hidden="true" className="text-4xl block">
             🔍
           </span>
-          <p className="font-bold">
+          <p className="text-base font-bold">
             「{searchQuery.trim()}」に一致するマニュアル項目が見つかりませんでした。
           </p>
-          <p className="text-sm opacity-75">
+          <p className="text-base text-muted">
             別のキーワード（例：天気、タイマー、過去問、403）でお試しいただくか、検索をクリアしてください。
           </p>
           <button
             type="button"
             onClick={() => setSearchQuery('')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
           >
             すべて表示する
           </button>
@@ -225,13 +225,13 @@ export default function UserManual() {
             <section
               id="manual-basics"
               aria-labelledby="manual-basics-heading"
-              className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/40 dark:border-white/10 space-y-6 scroll-mt-6"
+              className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/50 dark:border-white/15 space-y-6 scroll-mt-6"
             >
               <div>
                 <h2 id="manual-basics-heading" className="text-2xl font-black tracking-tight mb-2">
                   1. 画面の見方と基本操作
                 </h2>
-                <p className="text-sm opacity-80 leading-relaxed">
+                <p className="text-base text-body leading-relaxed">
                   パソコンでもスマートフォンでも同じURLから使えます。よく使う方はブラウザの「お気に入り（ブックマーク）」へ登録しておくとすぐ開けます。
                 </p>
               </div>
@@ -251,13 +251,13 @@ export default function UserManual() {
                 />
               </div>
 
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-base">
                 {manualBasicTips.map((tip) => (
                   <li key={tip.title} className="p-4 rounded-2xl bg-black/5 dark:bg-white/5">
-                    <strong className="block mb-1">
+                    <strong className="block mb-1.5 text-slate-900 dark:text-white">
                       <span aria-hidden="true">{tip.icon}</span> {tip.title}
                     </strong>
-                    <span className="opacity-80">{tip.description}</span>
+                    <span className="text-body">{tip.description}</span>
                   </li>
                 ))}
               </ul>

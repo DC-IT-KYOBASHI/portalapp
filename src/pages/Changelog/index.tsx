@@ -21,7 +21,7 @@ export default function Changelog() {
           <span className="text-4xl">📝</span>
           更新履歴
         </h1>
-        <p className="text-slate-600 dark:text-slate-400">
+        <p className="text-base text-body">
           アプリ集のアップデートや修正履歴を確認できます。
         </p>
       </div>
@@ -57,7 +57,7 @@ export default function Changelog() {
                     </span>
                     <time className="text-sm font-bold text-slate-500 dark:text-slate-400">{log.date}</time>
                   </div>
-                  <div className="text-slate-700 dark:text-slate-300 text-sm whitespace-pre-wrap leading-relaxed">
+                  <div className="text-body text-base whitespace-pre-wrap leading-relaxed">
                     {log.content}
                   </div>
                 </div>

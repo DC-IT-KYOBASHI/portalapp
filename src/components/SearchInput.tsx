@@ -30,7 +30,7 @@ export default function SearchInput({
       </label>
       <span
         aria-hidden="true"
-        className="absolute left-4 top-1/2 -translate-y-1/2 opacity-50 z-10 pointer-events-none"
+        className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 z-10 pointer-events-none"
       >
         🔍
       </span>
@@ -40,7 +40,7 @@ export default function SearchInput({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full pl-12 pr-4 ${inputClassName} rounded-2xl glass-panel border border-white/40 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-bold`}
+        className={`w-full pl-12 pr-4 ${inputClassName} text-base rounded-2xl glass-panel border border-white/50 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-medium placeholder:text-slate-500 dark:placeholder:text-slate-400`}
       />
     </div>
   )

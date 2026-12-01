@@ -56,13 +56,13 @@ export default function Portfolios() {
             className="inline-flex items-center gap-1 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-2 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
           >
             ✏️ ポートフォリオの追加・編集ページへ{' '}
-            <span className="text-[10px] bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded ml-1 border border-red-500/20">
+            <span className="text-xs bg-red-500/10 text-red-600 dark:text-red-300 px-2 py-0.5 rounded ml-1 border border-red-500/20">
               内部NW専用
             </span>
           </a>
         </div>
 
-        <p className="opacity-75 mb-6 leading-relaxed">
+        <p className="text-base text-body mb-6 leading-relaxed">
           事業所で制作したWebアプリ・Webサイトなどのポートフォリオ作品を紹介しています。公開サイトやGitHubリポジトリをぜひご覧ください。
         </p>
 
@@ -77,7 +77,7 @@ export default function Portfolios() {
         />
       </div>
 
-      <div className="mb-4 text-sm font-bold opacity-70 flex justify-between items-center">
+      <div className="mb-4 text-sm font-bold text-muted flex justify-between items-center">
         <span>全 {filteredPortfolios.length} 件</span>
         {isLoading && (
           <span className="text-blue-500 animate-pulse">
@@ -152,13 +152,13 @@ export default function Portfolios() {
                         <span>{item.author}</span>
                       </span>
                     )}
-                    <h2 className="text-lg font-black tracking-tight leading-snug">
+                    <h2 className="text-xl font-black tracking-tight leading-snug">
                       {item.title}
                     </h2>
                   </header>
 
                   {item.description && (
-                    <p className="text-sm opacity-80 leading-relaxed whitespace-pre-wrap flex-1">
+                    <p className="text-base text-body leading-relaxed whitespace-pre-wrap flex-1">
                       {item.description}
                     </p>
                   )}
@@ -170,7 +170,7 @@ export default function Portfolios() {
                           href={safeDemo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm"
+                          className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm"
                         >
                           <span aria-hidden="true">🌐</span>
                           <span>公開サイトを見る</span>
@@ -185,7 +185,7 @@ export default function Portfolios() {
                           href={safeGithub}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-white transition-colors"
+                          className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-slate-800 text-white hover:bg-slate-700 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-white transition-colors"
                         >
                           <span aria-hidden="true">🐙</span>
                           <span>GitHubを見る</span>

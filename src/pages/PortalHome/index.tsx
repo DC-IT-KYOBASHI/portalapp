@@ -78,11 +78,11 @@ export default function PortalHome() {
       <WeatherWidget />
 
       <div>
-        <h2 className="text-xl font-bold mb-4 opacity-80 pl-2">アプリ一覧</h2>
+        <h2 className="text-xl font-bold mb-4 text-body pl-2">アプリ一覧</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {apps.map((app, index) => {
-          const cardClassName = `glass-panel rounded-3xl p-6 flex flex-col items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group border border-white/40 dark:border-white/10 ${app.color.split(' ')[0]}`
+          const cardClassName = `glass-panel rounded-3xl p-6 flex flex-col items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group border border-white/50 dark:border-white/15 ${app.color.split(' ')[0]}`
           const cardContent = (
             <>
               <div className="flex justify-between items-start w-full mb-4">
@@ -90,17 +90,17 @@ export default function PortalHome() {
                 {app.href && (
                   <span
                     aria-hidden="true"
-                    className="text-xs font-bold opacity-50 group-hover:opacity-100 transition-opacity"
+                    className="text-sm font-bold text-muted group-hover:text-body transition-colors"
                   >
                     ↗
                   </span>
                 )}
               </div>
-              <h3 className="text-xl font-bold mb-2 group-hover:text-blue-500 transition-colors">
+              <h3 className="text-xl font-bold mb-2.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                 {app.title}
                 {app.href && <span className="sr-only">（新しいタブで開く）</span>}
               </h3>
-              <p className="text-sm opacity-70 leading-relaxed">{app.description}</p>
+              <p className="text-base text-slate-700 dark:text-slate-200 leading-relaxed">{app.description}</p>
             </>
           )
 
@@ -129,10 +129,10 @@ export default function PortalHome() {
           <div className="text-4xl mb-4 p-4 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform origin-left">
             📮
           </div>
-          <h3 className="text-xl font-bold mb-2 group-hover:text-teal-500 transition-colors">
+          <h3 className="text-xl font-bold mb-2.5 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
             不具合報告・ご要望
           </h3>
-          <p className="text-sm opacity-70 leading-relaxed">
+          <p className="text-base text-slate-700 dark:text-slate-200 leading-relaxed">
             システム情報部へ、アプリの不具合や新しい機能の要望を直接送ることができます。
           </p>
         </Link>
@@ -150,14 +150,14 @@ export default function PortalHome() {
             <div className="text-4xl group-hover:scale-110 transition-transform origin-left">
               🏢
             </div>
-            <span className="text-[10px] bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300 border border-blue-500/20 px-2 py-0.5 rounded font-bold">
+            <span className="text-xs bg-blue-500/10 text-blue-700 dark:bg-blue-500/20 dark:text-blue-200 border border-blue-500/25 px-2.5 py-0.5 rounded-md font-bold">
               内部NW専用
             </span>
           </div>
-          <h3 className="text-xl font-bold mb-2 group-hover:text-blue-500 transition-colors">
+          <h3 className="text-xl font-bold mb-2.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
             システム情報部 総合ポータル
           </h3>
-          <p className="text-sm opacity-70 leading-relaxed">
+          <p className="text-base text-slate-700 dark:text-slate-200 leading-relaxed">
             メンバー専用・アプリデータ管理（※内部NW専用・要パスワード）
           </p>
         </a>

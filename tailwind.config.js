@@ -7,6 +7,16 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          '"BIZ UDPGothic"',
+          '"Noto Sans JP"',
+          '"Hiragino Kaku Gothic ProN"',
+          '"Hiragino Sans"',
+          'Meiryo',
+          'sans-serif',
+        ],
+      },
       colors: {
         glass: {
           light: 'rgba(255, 255, 255, 0.7)',

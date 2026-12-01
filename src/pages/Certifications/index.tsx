@@ -94,7 +94,7 @@ export default function Certifications() {
       <aside className="w-full md:w-64 flex-shrink-0">
         <div className="glass-panel p-6 rounded-3xl sticky top-6">
           <BackToHomeButton className="mb-4" />
-          <h2 className="font-bold mb-4 opacity-70 text-base">📂 分野カテゴリ</h2>
+          <h2 className="font-bold mb-4 text-muted text-base">📂 分野カテゴリ</h2>
           <nav aria-label="資格カテゴリ" className="flex flex-col gap-2">
             <button
               type="button"
@@ -142,15 +142,15 @@ export default function Certifications() {
               className="inline-flex items-center gap-1 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-2 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
             >
               ✏️ 資格・リンクの追加・編集ページへ{' '}
-              <span className="text-[10px] bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded ml-1 border border-red-500/20">
+              <span className="text-xs bg-red-500/10 text-red-600 dark:text-red-300 px-2 py-0.5 rounded ml-1 border border-red-500/20">
                 内部NW専用
               </span>
             </a>
           </div>
-          <p className="opacity-75 mb-3 leading-relaxed">
+          <p className="text-base text-body mb-3 leading-relaxed">
             IT資格・オフィス資格などの公式概要、受験申し込みページ、無料で使える過去問・学習サイトをまとめています。各ボタンからそのまま別タブで開けます。
           </p>
-          <p className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/20 opacity-85 mb-6">
+          <p className="inline-flex items-center gap-2 text-sm font-bold px-3.5 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/20 text-body mb-6">
             <span aria-hidden="true">📅</span>
             <span>
               {formatJapaneseDate(updatedAt)}
@@ -168,7 +168,7 @@ export default function Certifications() {
         </div>
 
         {/* 件数表示 */}
-        <div className="mb-4 text-sm font-bold opacity-70 flex justify-between items-center">
+        <div className="mb-4 text-sm font-bold text-muted flex justify-between items-center">
           <span>全 {filteredCertifications.length} 件</span>
           {isLoading && (
             <span className="text-blue-500 animate-pulse">
@@ -248,7 +248,7 @@ export default function Certifications() {
 
                   {/* 試験方式・受験料 */}
                   {(cert.examInfo || cert.fee) && (
-                    <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-bold opacity-80 bg-black/5 dark:bg-white/5 px-3.5 py-2.5 rounded-xl">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm font-bold text-body bg-black/5 dark:bg-white/5 px-3.5 py-2.5 rounded-xl">
                       {cert.examInfo && <span>🖥️ {cert.examInfo}</span>}
                       {cert.fee && <span>💰 {cert.fee}</span>}
                     </div>
@@ -257,17 +257,17 @@ export default function Certifications() {
                   {/* 概要とワンポイント */}
                   <div className="flex flex-col gap-3 flex-1">
                     {cert.description && (
-                      <p className="text-sm opacity-85 leading-relaxed">
+                      <p className="text-base text-body leading-relaxed">
                         {cert.description}
                       </p>
                     )}
 
                     {cert.advice && (
-                      <div className="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-3.5 text-xs leading-relaxed">
+                      <div className="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-4 text-sm leading-relaxed">
                         <div className="font-bold text-amber-800 dark:text-amber-300 mb-1">
                           💡 訓練生へのワンポイントアドバイス
                         </div>
-                        <p className="opacity-90">{cert.advice}</p>
+                        <p className="text-body">{cert.advice}</p>
                       </div>
                     )}
                   </div>
@@ -313,7 +313,7 @@ export default function Certifications() {
                     {/* 無料学習・過去問サイト */}
                     {safeStudyLinks.length > 0 && (
                       <div>
-                        <div className="text-xs font-bold opacity-70 mb-1.5">
+                        <div className="text-sm font-bold text-muted mb-2">
                           📚 無料学習サイト・過去問演習
                         </div>
                         <ul className="flex flex-wrap gap-2">
@@ -323,7 +323,7 @@ export default function Certifications() {
                                 href={link.url.trim()}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 transition-colors"
                               >
                                 <span>{link.label}</span>
                                 <span aria-hidden="true">↗</span>

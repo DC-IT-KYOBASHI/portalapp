@@ -2,10 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
 @layer utilities {
   .glass-panel {
-    @apply bg-white/40 backdrop-blur-xl border border-white/30 shadow-[0_8px_32px_0_rgba(31,38,135,0.1)] 
-           dark:bg-slate-900/50 dark:border-slate-700/50 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.1)] 
+           dark:bg-slate-900/70 dark:border-slate-700/60 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)];
+  }
+
+  .text-body {
+    @apply text-slate-800 dark:text-slate-100;
+  }
+
+  .text-muted {
+    @apply text-slate-600 dark:text-slate-300;
   }
 
   /* 画面外のマニュアルカード描画を遅延しつつ、記憶済み高さを保持してスクロール飛びを防ぐ */
@@ -16,8 +32,11 @@
 }
 
 body {
-  @apply text-slate-800 transition-colors duration-500 
+  @apply font-sans text-base text-slate-900 transition-colors duration-500 
          dark:text-slate-100;
+  line-height: 1.7;
+  font-size-adjust: from-font;
+  overflow-wrap: break-word;
 
   /* モダンなグラデーション背景（ライトモード） */
   background:
