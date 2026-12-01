@@ -37,7 +37,7 @@ export interface ManualFaqItem {
 }
 
 /** マニュアル内容の基準日（YYYY-MM-DD） */
-export const MANUAL_UPDATED_AT = '2026-12-01'
+export const MANUAL_UPDATED_AT = '2026-12-02'
 
 export const manualBasicTips: readonly ManualBasicTip[] = [
   {
@@ -184,7 +184,7 @@ export const appGuides: readonly AppGuideSection[] = [
     steps: [
       'ホームまたはメニューから「🧾 エアレジCSV統合」を開きます（新しいタブで開きます）。',
       '画面のファイル選択エリアに、まとめたい単日CSVファイルをドラッグ＆ドロップ（または選択）します。',
-      '画面に表示された集計結果を確認し、「CSVを保存」ボタンを押してダウンロードします。',
+      '画面に表示された集計結果を確認し、「統合CSVを保存」ボタンを押してダウンロードします。',
       '終わったら左上の「← ポータルトップへ戻る」からホーム画面へ戻れます。',
     ],
     note: {
