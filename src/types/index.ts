@@ -11,6 +11,11 @@ export interface FeedbackData {
   description: string;
 }
 
+export interface FeedbackApiResponse {
+  success: boolean;
+  message: string;
+}
+
 export interface PromptData {
   id: string;
   category: string;

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApi } from '../../hooks/useApi'
+import type { FeedbackApiResponse } from '../../types'
 import BackToHomeButton from '../../components/BackToHomeButton'
 
 export default function FeedbackForm() {
@@ -8,7 +9,7 @@ export default function FeedbackForm() {
   const [description, setDescription] = useState('')
 
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
-  const { error: apiError, isLoading: isSubmitting, execute } = useApi<{status: string} | null>(null)
+  const { error: apiError, isLoading: isSubmitting, execute } = useApi<FeedbackApiResponse | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -19,7 +20,7 @@ export default function FeedbackForm() {
       body: JSON.stringify({ type, title, description }),
     })
 
-    if (result) {
+    if (result?.success) {
       setSubmitStatus('success')
       setTitle('')
       setDescription('')
