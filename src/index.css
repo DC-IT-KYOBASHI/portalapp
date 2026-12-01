@@ -7,6 +7,12 @@
     @apply bg-white/40 backdrop-blur-xl border border-white/30 shadow-[0_8px_32px_0_rgba(31,38,135,0.1)] 
            dark:bg-slate-900/50 dark:border-slate-700/50 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
   }
+
+  /* 画面外のマニュアルカード描画を遅延しつつ、記憶済み高さを保持してスクロール飛びを防ぐ */
+  .manual-deferred-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 520px;
+  }
 }
 
 body {

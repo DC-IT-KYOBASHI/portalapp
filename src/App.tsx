@@ -1,15 +1,17 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import PortalHome from './pages/PortalHome'
 import PomodoroTimer from './pages/PomodoroTimer'
 import PromptDictionary from './pages/PromptDictionary'
 import Certifications from './pages/Certifications'
 import Portfolios from './pages/Portfolios'
-import UserManual from './pages/UserManual'
 import FeedbackForm from './pages/FeedbackForm'
 import Changelog from './pages/Changelog'
 import Weather from './pages/Weather'
 import Header from './components/Header'
 import ScrollToTopButton from './components/ScrollToTopButton'
+
+const UserManual = lazy(() => import('./pages/UserManual'))
 
 /**
  * Reactアプリのメインファイル (App.tsx)
@@ -40,7 +42,27 @@ function App() {
           <Route path="/prompts" element={<PromptDictionary />} />
           <Route path="/certifications" element={<Certifications />} />
           <Route path="/portfolios" element={<Portfolios />} />
-          <Route path="/manual" element={<UserManual />} />
+          <Route
+            path="/manual"
+            element={
+              <Suspense
+                fallback={
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center gap-3 opacity-75"
+                  >
+                    <span aria-hidden="true" className="text-3xl animate-pulse">
+                      📘
+                    </span>
+                    <p className="font-bold text-sm">使い方マニュアルを読み込んでいます...</p>
+                  </div>
+                }
+              >
+                <UserManual />
+              </Suspense>
+            }
+          />
           <Route path="/feedback" element={<FeedbackForm />} />
           <Route path="/changelog" element={<Changelog />} />
         </Routes>
