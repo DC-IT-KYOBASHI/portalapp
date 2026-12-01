@@ -9,13 +9,8 @@ import { useApi } from '../../hooks/useApi'
 import { API_BASE_URL } from '../../config'
 import BackToHomeButton from '../../components/BackToHomeButton'
 import SearchInput from '../../components/SearchInput'
+import { formatJapaneseDate } from '../../utils/date'
 import { isSafeHttpUrl } from '../../utils/url'
-
-function formatJapaneseDate(dateStr: string): string {
-  const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(dateStr.trim())
-  if (!match) return dateStr
-  return `${match[1]}年${Number(match[2])}月${Number(match[3])}日`
-}
 
 const categoryBadgeColors: Record<string, string> = {
   'IPA・情報処理':
