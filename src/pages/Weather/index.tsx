@@ -49,7 +49,7 @@ export default function Weather() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <BackToHomeButton />
-          <h1 className="text-2xl font-bold flex items-center gap-2.5">
+          <h1 className="text-3xl font-black tracking-tight flex items-center gap-2.5">
             <span className="text-3xl">⛅</span>
             <span>大阪市 お天気・気圧・防災情報</span>
           </h1>
@@ -60,13 +60,13 @@ export default function Weather() {
           <button
             onClick={() => loadData(true)}
             disabled={loading || isRefreshing}
-            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50"
+            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50"
           >
             <span className={isRefreshing ? 'animate-spin inline-block' : ''}>🔄</span>
             <span>{isRefreshing ? '気象庁から取得中...' : 'データを更新 (30分毎)'}</span>
           </button>
           {formattedLastUpdated && (
-            <span className="text-[11px] opacity-60">
+            <span className="text-xs text-muted">
               最終取得: {formattedLastUpdated} (次回目安: {nextUpdateTime})
             </span>
           )}
@@ -120,20 +120,20 @@ export default function Weather() {
 
           {/* 4. 大阪府 気象概況（気象台発表） */}
           {data.overviewText && (
-            <div className="glass-panel p-5 rounded-3xl border border-white/40 dark:border-white/10 shadow-md">
-              <h3 className="font-bold text-base mb-3 flex items-center gap-2">
+            <div className="glass-panel p-5 sm:p-6 rounded-3xl border border-white/50 dark:border-white/15 shadow-md">
+              <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
                 <span>📜</span>
                 <span>大阪府 気象概況（大阪管区気象台 発表）</span>
               </h3>
-              <p className="text-xs leading-relaxed opacity-85 whitespace-pre-line bg-black/5 dark:bg-white/5 p-4 rounded-2xl">
+              <p className="text-base leading-relaxed text-body whitespace-pre-line bg-black/5 dark:bg-white/5 p-4 rounded-2xl">
                 {data.overviewText}
               </p>
             </div>
           )}
 
           {/* 出典クレジット */}
-          <div className="text-center pt-4 text-xs opacity-50 space-y-1">
-            <p>データ出典: <a href="https://www.jma.go.jp/" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-100">気象庁公式オープンデータ (JMA)</a></p>
+          <div className="text-center pt-4 text-sm text-muted space-y-1">
+            <p>データ出典: <a href="https://www.jma.go.jp/" target="_blank" rel="noopener noreferrer" className="underline hover:text-body">気象庁公式オープンデータ (JMA)</a></p>
             <p>※ サーバー負荷軽減のため、30分間に1回のペースで自動キャッシュ更新を行っています。</p>
           </div>
         </div>

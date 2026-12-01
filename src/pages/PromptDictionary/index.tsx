@@ -39,7 +39,7 @@ export default function PromptDictionary() {
       <aside className="w-full md:w-64 flex-shrink-0">
         <div className="glass-panel p-6 rounded-3xl sticky top-6">
           <BackToHomeButton className="mb-4" />
-          <h3 className="font-bold mb-4 opacity-70">📂 カテゴリ</h3>
+          <h3 className="font-bold mb-4 text-muted text-base">📂 カテゴリ</h3>
           <nav className="flex flex-col gap-2">
             <button
               onClick={() => setSelectedCategory('すべて')}
@@ -82,10 +82,10 @@ export default function PromptDictionary() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
             >
-              ✏️ プロンプトの追加・編集ページへ <span className="text-[10px] bg-red-500/10 text-red-500 px-1 rounded ml-1 border border-red-500/20">内部NW専用</span>
+              ✏️ プロンプトの追加・編集ページへ <span className="text-xs bg-red-500/10 text-red-600 dark:text-red-300 px-2 py-0.5 rounded ml-1 border border-red-500/20">内部NW専用</span>
             </a>
           </div>
-          <p className="opacity-70 mb-6">
+          <p className="text-base text-body mb-6 leading-relaxed">
             やりたい事から、効果的なAIへの指示（プロンプト）を探せます。
           </p>
 
@@ -99,7 +99,7 @@ export default function PromptDictionary() {
         </div>
 
         {/* 検索結果（カードグリッド） */}
-        <div className="mb-4 text-sm font-bold opacity-70 flex justify-between items-center">
+        <div className="mb-4 text-sm font-bold text-muted flex justify-between items-center">
           <span>全 {filteredPrompts.length} 件</span>
           {isLoading && <span className="text-blue-500 animate-pulse">データを読み込み中...</span>}
         </div>
@@ -137,11 +137,11 @@ export default function PromptDictionary() {
                     {prompt.category}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-blue-500 transition-colors">
+                <h3 className="text-xl font-bold mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                   {prompt.title}
                 </h3>
-                <p className="text-sm opacity-70 mb-4 flex-1 line-clamp-2">{prompt.goal}</p>
-                <div className="text-blue-500 text-sm font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                <p className="text-base text-body mb-4 flex-1 line-clamp-2 leading-relaxed">{prompt.goal}</p>
+                <div className="text-blue-600 dark:text-blue-400 text-sm font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   詳細を見る →
                 </div>
               </button>

@@ -58,17 +58,17 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
             </span>
             <h2 className="text-xl font-bold">{cityName}</h2>
           </div>
-          <p className="text-xs opacity-60">
+          <p className="text-sm text-muted">
             {today.date} {current?.timestamp ? `(${current.timestamp} アメダス観測実況)` : '予報'}
           </p>
         </div>
 
         {/* 気圧警戒ステータス */}
         {current?.pressure && (
-          <div className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 ${pressureInfo.color}`}>
+          <div className={`px-3.5 py-1.5 rounded-xl border text-sm font-bold flex items-center gap-1.5 ${pressureInfo.color}`}>
             <span>🎈 気圧:</span>
             <span>{current.pressure} hPa</span>
-            <span className="opacity-80">({pressureInfo.label})</span>
+            <span>({pressureInfo.label})</span>
           </div>
         )}
       </div>
@@ -79,15 +79,15 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
         <div className="bg-black/5 dark:bg-white/5 p-4 rounded-2xl flex items-center gap-4">
           <div className="text-5xl">{today.weatherEmoji}</div>
           <div>
-            <div className="text-xs opacity-60 font-semibold">今日の天気</div>
+            <div className="text-sm text-muted font-bold">今日の天気</div>
             <div className="text-lg font-bold leading-tight mt-0.5">{today.weatherText}</div>
           </div>
         </div>
 
         {/* 気温 */}
         <div className="bg-black/5 dark:bg-white/5 p-4 rounded-2xl flex flex-col justify-center">
-          <div className="text-xs opacity-60 font-semibold">気温 (実況 / 予想)</div>
-          <div className="flex items-baseline gap-2 mt-1">
+          <div className="text-sm text-muted font-bold">気温 (実況 / 予想)</div>
+          <div className="flex flex-wrap items-baseline gap-2 mt-1">
             {current?.temperature !== null && current?.temperature !== undefined ? (
               <span className="text-3xl font-extrabold text-blue-600 dark:text-blue-400">
                 {current.temperature}℃
@@ -96,9 +96,9 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
               <span className="text-2xl font-bold">--</span>
             )}
             {(today.tempMax || today.tempMin) && (
-              <span className="text-xs opacity-80 font-bold">
-                {today.tempMax && <span className="text-red-500 mr-1.5">最高 {today.tempMax}℃</span>}
-                {today.tempMin && <span className="text-blue-500">最低 {today.tempMin}℃</span>}
+              <span className="text-sm font-bold">
+                {today.tempMax && <span className="text-red-600 dark:text-red-400 mr-1.5">最高 {today.tempMax}℃</span>}
+                {today.tempMin && <span className="text-blue-600 dark:text-blue-400">最低 {today.tempMin}℃</span>}
               </span>
             )}
           </div>
@@ -106,8 +106,8 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
 
         {/* 気圧 & 湿度 */}
         <div className="bg-black/5 dark:bg-white/5 p-4 rounded-2xl flex flex-col justify-center">
-          <div className="text-xs opacity-60 font-semibold">気圧 & 湿度</div>
-          <div className="mt-1 flex items-baseline justify-between text-sm">
+          <div className="text-sm text-muted font-bold">気圧 & 湿度</div>
+          <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2 text-base">
             <span>
               気圧: <strong className="text-base">{current?.pressure ? `${current.pressure} hPa` : '--'}</strong>
             </span>
@@ -119,27 +119,27 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
 
         {/* 風速 & 風向 */}
         <div className="bg-black/5 dark:bg-white/5 p-4 rounded-2xl flex flex-col justify-center">
-          <div className="text-xs opacity-60 font-semibold">風向 & 風速</div>
-          <div className="mt-1 text-sm font-bold flex items-center justify-between">
+          <div className="text-sm text-muted font-bold">風向 & 風速</div>
+          <div className="mt-1 text-base font-bold flex items-center justify-between">
             <span>{current?.windDirectionText || '静穏'}</span>
-            <span className="text-base text-slate-700 dark:text-slate-300">
+            <span className="text-base text-body">
               {current?.windSpeed !== null && current?.windSpeed !== undefined ? `${current.windSpeed} m/s` : '--'}
             </span>
           </div>
           {today.wind && (
-            <div className="text-[11px] opacity-60 truncate mt-0.5">予報: {today.wind}</div>
+            <div className="text-xs text-muted truncate mt-1">予報: {today.wind}</div>
           )}
         </div>
       </div>
 
       {/* 気圧健康アドバイス */}
       {current?.pressureStatus && current.pressureStatus !== 'normal' && (
-        <div className="mt-4 p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs text-amber-800 dark:text-amber-300 space-y-1">
-          <div className="flex items-center gap-2">
+        <div className="mt-4 p-4 bg-amber-500/10 border border-amber-500/25 rounded-xl text-sm text-amber-900 dark:text-amber-200 space-y-1.5">
+          <div className="flex items-start gap-2">
             <span>💡</span>
             <span><strong>気圧と体調メモ:</strong> {pressureInfo.desc} こまめな水分補給や適度な休憩を心がけましょう。</span>
           </div>
-          <p className="text-[10px] opacity-70 pl-6">
+          <p className="text-xs text-amber-800 dark:text-amber-300 pl-6">
             ※ アメダス（大阪観測所）で観測されたリアルタイムの海面気圧値（標準 1013.25hPa）を元に、気象病（頭痛・倦怠感等）の予防目安として自動判定しています。
           </p>
         </div>

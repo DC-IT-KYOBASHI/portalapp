@@ -54,27 +54,27 @@ export default function Header() {
 
   return (
     <header className="relative w-full mb-8 z-40">
-      <div className="glass-panel w-full flex justify-between items-center gap-2 px-4 sm:px-6 py-3 sm:py-4 rounded-2xl">
+      <div className="glass-panel w-full flex justify-between items-center gap-2 px-3 sm:px-6 py-3 sm:py-4 rounded-2xl">
         
         {/* 左側：サイトロゴとバージョン情報 */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
           <Link
             to="/"
-            className="text-base sm:text-xl md:text-2xl font-bold tracking-normal sm:tracking-wider opacity-90 flex items-center gap-2 sm:gap-3 hover:opacity-100 transition-opacity whitespace-nowrap"
+            className="text-base sm:text-xl md:text-2xl font-bold tracking-normal sm:tracking-wide flex items-center gap-1.5 sm:gap-3 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap"
           >
-            <span className="text-2xl sm:text-3xl shrink-0">✨</span>
+            <span className="text-xl sm:text-3xl shrink-0">✨</span>
             <span className="hidden sm:inline">
               {APP_CONFIG.PORTAL_NAME}
             </span>
             <span className="sm:hidden">DCITアプリ集</span>
           </Link>
-          <span className="shrink-0 whitespace-nowrap bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300 text-[11px] sm:text-xs font-bold px-2 py-0.5 sm:py-1 rounded-full border border-teal-200 dark:border-teal-800">
+          <span className="shrink-0 whitespace-nowrap bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 text-xs font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-teal-200 dark:border-teal-800">
             {APP_CONFIG.VERSION}
           </span>
         </div>
 
         {/* 右側：ボタン類（PC・スマホ問わず常にハンバーガーメニューを表示） */}
-        <div className="flex gap-2 sm:gap-4 items-center shrink-0">
+        <div className="flex gap-1 sm:gap-4 items-center shrink-0">
           
           {/* ダークモード切り替えボタン */}
           <button
@@ -145,13 +145,13 @@ export default function Header() {
             href={API_BASE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-between transition-colors group"
+            className="p-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-between gap-2 transition-colors group"
           >
             <div className="flex items-center gap-3">
               <span className="text-xl group-hover:scale-110 transition-transform">🏢</span>
-              <span className="text-sm font-bold">システム情報部 総合ポータル</span>
+              <span className="text-base font-bold">システム情報部 総合ポータル</span>
             </div>
-            <span className="text-[10px] bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded font-bold">
+            <span className="text-xs bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-0.5 rounded font-bold shrink-0">
               内部NW専用
             </span>
           </a>

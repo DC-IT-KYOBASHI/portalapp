@@ -67,10 +67,10 @@ export default function PomodoroTimer() {
       <div className="flex justify-between items-end mb-6 border-b border-slate-300 dark:border-slate-700 pb-4">
         <div>
           <BackToHomeButton />
-          <h2 className="text-2xl font-black tracking-tight flex items-center gap-2">
+          <h2 className="text-3xl font-black tracking-tight flex items-center gap-2.5">
             🍅 ポモドーロタイマー
           </h2>
-          <p className="text-sm opacity-70 mt-1">
+          <p className="text-base text-body mt-1.5">
             複数のタスクを並行して時間管理できます（最大{MAX_TIMERS}つまで）
           </p>
         </div>

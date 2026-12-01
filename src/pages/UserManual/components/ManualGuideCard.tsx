@@ -43,7 +43,7 @@ const ManualGuideCard = memo(function ManualGuideCard({ section }: ManualGuideCa
         {safeRoute && section.actionLabel && (
           <Link
             to={safeRoute}
-            className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-300 hover:bg-blue-500/20 border border-blue-500/20 transition-colors w-fit shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20 border border-blue-500/20 transition-colors w-fit shrink-0"
           >
             {section.actionLabel} →
           </Link>
@@ -54,7 +54,7 @@ const ManualGuideCard = memo(function ManualGuideCard({ section }: ManualGuideCa
             href={safeExternalHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-orange-500/10 text-orange-700 dark:text-orange-300 hover:bg-orange-500/20 border border-orange-500/20 transition-colors w-fit shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-xl bg-orange-500/10 text-orange-700 dark:text-orange-300 hover:bg-orange-500/20 border border-orange-500/20 transition-colors w-fit shrink-0"
           >
             {section.actionLabel} ↗
           </a>
@@ -63,23 +63,23 @@ const ManualGuideCard = memo(function ManualGuideCard({ section }: ManualGuideCa
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 space-y-4">
-          <p className="text-sm opacity-85 leading-relaxed">{section.summary}</p>
+          <p className="text-base text-body leading-relaxed">{section.summary}</p>
 
           {section.steps && (
-            <ol className="space-y-2.5 text-sm">
+            <ol className="space-y-3 text-base">
               {section.steps.map((step, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300 text-xs font-black shrink-0 mt-0.5">
+                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-xs font-bold shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
-                  <span className="opacity-85 leading-relaxed">{step}</span>
+                  <span className="text-body leading-relaxed">{step}</span>
                 </li>
               ))}
             </ol>
           )}
 
           {section.points && (
-            <ul className="space-y-2 text-sm list-disc pl-5 opacity-85 leading-relaxed">
+            <ul className="space-y-2.5 text-base list-disc pl-5 text-body leading-relaxed">
               {section.points.map((pt, idx) => (
                 <li key={idx}>{pt}</li>
               ))}
@@ -87,9 +87,9 @@ const ManualGuideCard = memo(function ManualGuideCard({ section }: ManualGuideCa
           )}
 
           {section.note && (
-            <div className="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-xs leading-relaxed space-y-1">
+            <div className="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/25 text-sm leading-relaxed space-y-1">
               <p className="font-bold text-teal-800 dark:text-teal-300">{section.note.title}</p>
-              <p className="opacity-85">{section.note.body}</p>
+              <p className="text-body">{section.note.body}</p>
             </div>
           )}
         </div>
