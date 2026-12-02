@@ -5,6 +5,7 @@ import CurrentWeatherCard from './components/CurrentWeatherCard'
 import WarningAlertBanner from './components/WarningAlertBanner'
 import WeeklyForecastTable from './components/WeeklyForecastTable'
 import BackToHomeButton from '../../components/BackToHomeButton'
+import { AppIcon } from '../../components/AppIcon'
 
 export default function Weather() {
   const [data, setData] = useState<WeatherFullData | null>(null)
@@ -50,7 +51,7 @@ export default function Weather() {
         <div>
           <BackToHomeButton />
           <h1 className="text-3xl font-black tracking-tight flex items-center gap-2.5">
-            <span className="text-3xl">⛅</span>
+            <AppIcon name="weather" className="w-8 h-8 text-sky-600 dark:text-sky-400" />
             <span>大阪市 お天気・気圧・防災情報</span>
           </h1>
         </div>
@@ -62,7 +63,7 @@ export default function Weather() {
             disabled={loading || isRefreshing}
             className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50"
           >
-            <span className={isRefreshing ? 'animate-spin inline-block' : ''}>🔄</span>
+            <AppIcon name="refresh" className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isRefreshing ? '気象庁から取得中...' : 'データを更新 (30分毎)'}</span>
           </button>
           {formattedLastUpdated && (
@@ -76,7 +77,9 @@ export default function Weather() {
       {/* ローディング状態 */}
       {loading && !data && (
         <div className="glass-panel p-12 rounded-3xl text-center space-y-4">
-          <div className="animate-spin text-4xl inline-block">⏳</div>
+          <div className="flex justify-center">
+            <AppIcon name="loader" className="w-10 h-10 text-sky-600 dark:text-sky-400 animate-spin" />
+          </div>
           <p className="font-bold text-base opacity-80">気象庁より最新の天気・気圧・警報データを取得しています...</p>
         </div>
       )}
@@ -84,7 +87,9 @@ export default function Weather() {
       {/* エラー状態 */}
       {error && !data && (
         <div className="glass-panel p-8 rounded-3xl border border-red-500/20 bg-red-500/5 text-center space-y-4">
-          <div className="text-4xl">⚠️</div>
+          <div className="flex justify-center">
+            <AppIcon name="alert-triangle" className="w-10 h-10 text-red-600 dark:text-red-400" />
+          </div>
           <p className="text-sm text-red-600 dark:text-red-400 font-bold">{error}</p>
           <button
             onClick={() => loadData(true)}
@@ -122,7 +127,7 @@ export default function Weather() {
           {data.overviewText && (
             <div className="glass-panel p-5 sm:p-6 rounded-3xl border border-white/50 dark:border-white/15 shadow-md">
               <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-                <span>📜</span>
+                <AppIcon name="file-text" className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 <span>大阪府 気象概況（大阪管区気象台 発表）</span>
               </h3>
               <p className="text-base leading-relaxed text-body whitespace-pre-line bg-black/5 dark:bg-white/5 p-4 rounded-2xl">

@@ -1,5 +1,6 @@
 import type { PromptData } from '../../../types'
 import { useState } from 'react'
+import { AppIcon } from '../../../components/AppIcon'
 
 interface PromptModalProps {
   prompt: PromptData | null
@@ -33,10 +34,12 @@ export default function PromptModal({ prompt, onClose }: PromptModalProps) {
             <h2 className="text-2xl font-bold">{prompt.title}</h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+            aria-label="モーダルを閉じる"
+            className="w-9 h-9 inline-flex items-center justify-center rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
           >
-            ✖
+            <AppIcon name="x" className="w-5 h-5" />
           </button>
         </div>
 
@@ -44,23 +47,31 @@ export default function PromptModal({ prompt, onClose }: PromptModalProps) {
         <div className="overflow-y-auto pr-2 flex-1 space-y-6">
           {/* 目的 */}
           <div>
-            <h3 className="text-sm font-bold text-muted mb-2">🎯 やりたい事（目的）</h3>
+            <h3 className="text-sm font-bold text-muted mb-2 flex items-center gap-1.5">
+              <AppIcon name="target" className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <span>やりたい事（目的）</span>
+            </h3>
             <p className="text-base text-body leading-relaxed">{prompt.goal}</p>
           </div>
 
           {/* プロンプト本体 */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <h3 className="text-sm font-bold text-muted">📝 プロンプト文</h3>
+              <h3 className="text-sm font-bold text-muted flex items-center gap-1.5">
+                <AppIcon name="file-text" className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <span>プロンプト文</span>
+              </h3>
               <button
+                type="button"
                 onClick={handleCopy}
-                className={`text-sm px-3.5 py-1.5 rounded-full font-bold transition-colors ${
+                className={`inline-flex items-center gap-1.5 text-sm px-3.5 py-1.5 rounded-full font-bold transition-colors ${
                   copied
                     ? 'bg-green-600 text-white'
                     : 'bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20'
                 }`}
               >
-                {copied ? '✓ コピーしました' : '📋 コピーする'}
+                <AppIcon name={copied ? 'check' : 'copy'} className="w-4 h-4" />
+                <span>{copied ? 'コピーしました' : 'コピーする'}</span>
               </button>
             </div>
             <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-base leading-relaxed whitespace-pre-wrap">
@@ -70,8 +81,9 @@ export default function PromptModal({ prompt, onClose }: PromptModalProps) {
 
           {/* 解説 */}
           <div>
-            <h3 className="text-sm font-bold text-muted mb-2">
-              💡 なぜこの書き方が良いのか（解説）
+            <h3 className="text-sm font-bold text-muted mb-2 flex items-center gap-1.5">
+              <AppIcon name="lightbulb" className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <span>なぜこの書き方が良いのか（解説）</span>
             </h3>
             <p className="text-base text-body leading-relaxed bg-yellow-500/10 p-4 rounded-xl border border-yellow-500/25">
               {prompt.explanation}

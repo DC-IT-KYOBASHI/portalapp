@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { resolveManualImageSrc } from '../../../utils/url'
+import { AppIcon } from '../../../components/AppIcon'
 
 interface ManualScreenshotProps {
   filename: string
@@ -34,9 +35,7 @@ export default function ManualScreenshot({
           aria-label={alt}
           className="w-full aspect-[16/10] rounded-2xl border border-black/10 dark:border-white/15 bg-slate-100 dark:bg-slate-800/60 flex flex-col items-center justify-center gap-2 p-6 text-center opacity-70"
         >
-          <span aria-hidden="true" className="text-3xl">
-            🖼️
-          </span>
+          <AppIcon name="image" className="w-9 h-9 text-muted" />
           <span className="text-sm font-bold">画面キャプチャを読み込めませんでした</span>
         </div>
       ) : (

@@ -1,4 +1,6 @@
 import type { CurrentObservation, DailyForecast } from '../types'
+import { getWeatherEmoji } from '../services/jmaApi'
+import { AppIcon, WeatherIcon } from '../../../components/AppIcon'
 
 interface Props {
   current: CurrentObservation | null
@@ -44,6 +46,7 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
   }
 
   const pressureInfo = getPressureBadge(current?.pressureStatus)
+  const todayIcon = today.weatherIcon ?? getWeatherEmoji(today.weatherCode).icon
 
   return (
     <div className="glass-panel p-6 rounded-3xl border border-white/40 dark:border-white/10 shadow-lg relative overflow-hidden">
@@ -66,7 +69,8 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
         {/* 気圧警戒ステータス */}
         {current?.pressure && (
           <div className={`px-3.5 py-1.5 rounded-xl border text-sm font-bold flex items-center gap-1.5 ${pressureInfo.color}`}>
-            <span>🎈 気圧:</span>
+            <AppIcon name="gauge" className="w-4 h-4" />
+            <span>気圧:</span>
             <span>{current.pressure} hPa</span>
             <span>({pressureInfo.label})</span>
           </div>
@@ -77,7 +81,9 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 天気 */}
         <div className="bg-black/5 dark:bg-white/5 p-4 rounded-2xl flex items-center gap-4">
-          <div className="text-5xl">{today.weatherEmoji}</div>
+          <div className="p-2.5 rounded-2xl bg-white/70 dark:bg-white/10 border border-black/5 dark:border-white/10">
+            <WeatherIcon type={todayIcon} className="w-10 h-10" />
+          </div>
           <div>
             <div className="text-sm text-muted font-bold">今日の天気</div>
             <div className="text-lg font-bold leading-tight mt-0.5">{today.weatherText}</div>
@@ -136,7 +142,7 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
       {current?.pressureStatus && current.pressureStatus !== 'normal' && (
         <div className="mt-4 p-4 bg-amber-500/10 border border-amber-500/25 rounded-xl text-sm text-amber-900 dark:text-amber-200 space-y-1.5">
           <div className="flex items-start gap-2">
-            <span>💡</span>
+            <AppIcon name="lightbulb" className="w-4 h-4 mt-0.5 text-amber-600 dark:text-amber-300" />
             <span><strong>気圧と体調メモ:</strong> {pressureInfo.desc} こまめな水分補給や適度な休憩を心がけましょう。</span>
           </div>
           <p className="text-xs text-amber-800 dark:text-amber-300 pl-6">

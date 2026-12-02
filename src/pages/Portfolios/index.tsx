@@ -5,6 +5,7 @@ import { useApi } from '../../hooks/useApi'
 import { API_BASE_URL } from '../../config'
 import BackToHomeButton from '../../components/BackToHomeButton'
 import SearchInput from '../../components/SearchInput'
+import { AppIcon } from '../../components/AppIcon'
 import { isSafeHttpUrl } from '../../utils/url'
 
 function resolveThumbnailUrl(thumbnail?: string): string {
@@ -47,15 +48,17 @@ export default function Portfolios() {
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-2">
           <h1 className="text-3xl font-black tracking-tight flex items-center gap-3">
-            💼 ポートフォリオ一覧
+            <AppIcon name="portfolios" className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
+            <span>ポートフォリオ一覧</span>
           </h1>
           <a
             href={`${API_BASE_URL}?module=Portfolios`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-2 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
+            className="inline-flex items-center gap-1.5 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-2 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
           >
-            ✏️ ポートフォリオの追加・編集ページへ{' '}
+            <AppIcon name="pencil" className="w-4 h-4" />
+            <span>ポートフォリオの追加・編集ページへ</span>
             <span className="text-xs bg-red-500/10 text-red-600 dark:text-red-300 px-2 py-0.5 rounded ml-1 border border-red-500/20">
               内部NW専用
             </span>
@@ -91,7 +94,7 @@ export default function Portfolios() {
           role="status"
           className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center gap-3 text-sm font-bold"
         >
-          <span aria-hidden="true">⚠️</span>
+          <AppIcon name="alert-triangle" className="w-5 h-5" />
           <span>
             サーバーとの通信に失敗したため、アプリ内蔵の標準データを表示しています。（{error}）
           </span>
@@ -100,16 +103,12 @@ export default function Portfolios() {
 
       {isLoading ? (
         <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-70">
-          <div aria-hidden="true" className="animate-spin text-4xl mb-4">
-            ⚙️
-          </div>
+          <AppIcon name="loader" className="w-10 h-10 text-indigo-600 dark:text-indigo-400 animate-spin mb-4" />
           <p className="font-bold">データを読み込み中...</p>
         </div>
       ) : filteredPortfolios.length === 0 ? (
         <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-60">
-          <span aria-hidden="true" className="text-4xl mb-4">
-            💼
-          </span>
+          <AppIcon name="portfolios" className="w-10 h-10 text-muted mb-4" />
           <p className="font-bold">該当するポートフォリオが見つかりませんでした。</p>
           <p className="text-sm mt-2">
             別のキーワードで検索するか、検索欄をクリアしてください。
@@ -138,9 +137,9 @@ export default function Portfolios() {
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="w-full aspect-video bg-gradient-to-br from-indigo-500/15 via-sky-500/15 to-teal-500/15 border-b border-black/5 dark:border-white/10 flex items-center justify-center text-5xl"
+                    className="w-full aspect-video bg-gradient-to-br from-indigo-500/15 via-sky-500/15 to-teal-500/15 border-b border-black/5 dark:border-white/10 flex items-center justify-center text-indigo-600/60 dark:text-indigo-300/60"
                   >
-                    💻
+                    <AppIcon name="monitor" className="w-12 h-12" />
                   </div>
                 )}
 
@@ -148,7 +147,7 @@ export default function Portfolios() {
                   <header className="flex flex-col gap-1.5">
                     {item.author && (
                       <span className="inline-flex items-center gap-1 w-fit px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
-                        <span aria-hidden="true">👤</span>
+                        <AppIcon name="user" className="w-3.5 h-3.5" />
                         <span>{item.author}</span>
                       </span>
                     )}
@@ -172,7 +171,7 @@ export default function Portfolios() {
                           rel="noopener noreferrer"
                           className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm"
                         >
-                          <span aria-hidden="true">🌐</span>
+                          <AppIcon name="globe" className="w-4 h-4" />
                           <span>公開サイトを見る</span>
                           <span className="sr-only">（{item.title}）</span>
                           <span aria-hidden="true" className="opacity-80">
@@ -187,7 +186,7 @@ export default function Portfolios() {
                           rel="noopener noreferrer"
                           className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-slate-800 text-white hover:bg-slate-700 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-white transition-colors"
                         >
-                          <span aria-hidden="true">🐙</span>
+                          <AppIcon name="github" className="w-4 h-4" />
                           <span>GitHubを見る</span>
                           <span className="sr-only">（{item.title}）</span>
                           <span aria-hidden="true" className="opacity-80">

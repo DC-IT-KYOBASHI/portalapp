@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import WeatherWidget from '../../components/WeatherWidget'
+import { AppIcon, type AppIconName } from '../../components/AppIcon'
 import { API_BASE_URL } from '../../config'
 
 interface PortalAppItem {
   title: string
   description: string
-  icon: string
+  icon: AppIconName
   path?: string
   href?: string
   color: string
@@ -17,7 +18,7 @@ export default function PortalHome() {
       title: 'お天気・気圧・防災情報',
       description:
         '大阪市のリアルタイム気象情報、気圧変化、発令中の警報・注意報、週間天気予報を確認できます。',
-      icon: '⛅',
+      icon: 'weather',
       path: '/weather',
       color: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20',
     },
@@ -25,7 +26,7 @@ export default function PortalHome() {
       title: 'ポモドーロタイマー',
       description:
         '複数のタスクを並行管理できる、作業集中タイマー。就労訓練の模擬業務やタイムマネジメントに。',
-      icon: '🍅',
+      icon: 'timer',
       path: '/pomodoro',
       color: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20',
     },
@@ -33,7 +34,7 @@ export default function PortalHome() {
       title: 'AIプロンプト逆引き辞典',
       description:
         'やりたい事からAIへの効果的な指示出し（プロンプト）を検索・コピーできる辞典アプリです。',
-      icon: '🤖',
+      icon: 'prompts',
       path: '/prompts',
       color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
     },
@@ -41,7 +42,7 @@ export default function PortalHome() {
       title: '資格学習ナビ',
       description:
         'IT資格や簿記・MOSなどの公式概要、申し込みページ、無料過去問・学習サイトをまとめて確認できます。',
-      icon: '🎓',
+      icon: 'certifications',
       path: '/certifications',
       color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
     },
@@ -49,7 +50,7 @@ export default function PortalHome() {
       title: 'エアレジCSV統合（経理・オフィスコンビニ用）',
       description:
         '単日ごとのエアレジ売上CSV（最大12ファイル）を、スマート利益管理アプリ取込用の日別統合CSVへブラウザ内のみで変換します。',
-      icon: '🧾',
+      icon: 'airregi',
       href: `${import.meta.env.BASE_URL}airregi-csv/index.html`,
       color: 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20',
     },
@@ -57,7 +58,7 @@ export default function PortalHome() {
       title: 'ポートフォリオ一覧',
       description:
         '事業所で制作したWebアプリやサイトなどのポートフォリオ作品をサムネイル・リンク付きで紹介しています。',
-      icon: '💼',
+      icon: 'portfolios',
       path: '/portfolios',
       color: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
     },
@@ -65,7 +66,7 @@ export default function PortalHome() {
       title: '使い方マニュアル',
       description:
         'ポータルサイトの基本操作と各アプリの使い方を画面キャプチャ付きでわかりやすく解説しています。',
-      icon: '📘',
+      icon: 'manual',
       path: '/manual',
       color: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-500/20',
     },
@@ -86,7 +87,9 @@ export default function PortalHome() {
           const cardContent = (
             <>
               <div className="flex justify-between items-start w-full mb-4">
-                <div className={`text-4xl p-4 rounded-2xl ${app.color}`}>{app.icon}</div>
+                <div className={`p-3.5 rounded-2xl border ${app.color} group-hover:scale-105 transition-transform`}>
+                  <AppIcon name={app.icon} className="w-8 h-8" />
+                </div>
                 {app.href && (
                   <span
                     aria-hidden="true"
@@ -126,8 +129,8 @@ export default function PortalHome() {
           to="/feedback"
           className="glass-panel rounded-3xl p-6 flex flex-col items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group border border-teal-500/30 dark:border-teal-500/20 bg-teal-500/5"
         >
-          <div className="text-4xl mb-4 p-4 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform origin-left">
-            📮
+          <div className="mb-4 p-3.5 rounded-2xl border border-teal-500/20 bg-teal-500/10 text-teal-600 dark:text-teal-400 group-hover:scale-105 transition-transform origin-left">
+            <AppIcon name="feedback" className="w-8 h-8" />
           </div>
           <h3 className="text-xl font-bold mb-2.5 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
             不具合報告・ご要望
@@ -146,9 +149,9 @@ export default function PortalHome() {
           rel="noopener noreferrer"
           className="glass-panel rounded-3xl p-6 flex flex-col items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group border border-blue-500/30 dark:border-blue-500/20 bg-blue-500/5 relative overflow-hidden"
         >
-          <div className="flex justify-between items-start w-full mb-3">
-            <div className="text-4xl group-hover:scale-110 transition-transform origin-left">
-              🏢
+          <div className="flex justify-between items-start w-full mb-4">
+            <div className="p-3.5 rounded-2xl border border-blue-500/20 bg-blue-500/10 text-blue-600 dark:text-blue-400 group-hover:scale-105 transition-transform origin-left">
+              <AppIcon name="building" className="w-8 h-8" />
             </div>
             <span className="text-xs bg-blue-500/10 text-blue-700 dark:bg-blue-500/20 dark:text-blue-200 border border-blue-500/25 px-2.5 py-0.5 rounded-md font-bold">
               内部NW専用

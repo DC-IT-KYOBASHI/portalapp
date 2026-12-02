@@ -1,4 +1,5 @@
 import type { ManualFaqItem } from '../data/manualData'
+import { AppIcon } from '../../../components/AppIcon'
 
 interface ManualFaqSectionProps {
   items: readonly ManualFaqItem[]
@@ -25,12 +26,10 @@ export default function ManualFaqSection({ items }: ManualFaqSectionProps) {
               className="group rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 overflow-hidden"
             >
               <summary className="list-none cursor-pointer p-4 font-bold text-base flex items-center gap-2.5 select-none hover:bg-black/5 dark:hover:bg-white/5 transition-colors [&::-webkit-details-marker]:hidden">
-                <span
-                  aria-hidden="true"
-                  className="inline-block text-sm text-blue-600 dark:text-blue-400 transition-transform motion-reduce:transition-none group-open:rotate-90 shrink-0"
-                >
-                  ▶
-                </span>
+                <AppIcon
+                  name="chevron-right"
+                  className="w-4 h-4 text-blue-600 dark:text-blue-400 transition-transform motion-reduce:transition-none group-open:rotate-90"
+                />
                 <span>{item.q}</span>
               </summary>
               <div className="px-4 pb-4 pl-10 text-base text-body leading-relaxed">

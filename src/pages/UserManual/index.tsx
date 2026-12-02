@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import BackToHomeButton from '../../components/BackToHomeButton'
 import SearchInput from '../../components/SearchInput'
+import { AppIcon } from '../../components/AppIcon'
 import { APP_CONFIG } from '../../config'
 import { formatJapaneseDate } from '../../utils/date'
 import {
@@ -95,14 +96,15 @@ export default function UserManual() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h1 className="text-3xl font-black tracking-tight flex items-center gap-3">
-              📘 使い方マニュアル
+              <AppIcon name="manual" className="w-8 h-8 text-cyan-700 dark:text-cyan-400" />
+              <span>使い方マニュアル</span>
             </h1>
             <p className="text-base text-body mt-2 leading-relaxed">
               {APP_CONFIG.PORTAL_NAME}（{APP_CONFIG.VERSION}
               ）の使い方を、実際の画面付きでわかりやすくまとめています。アカウント登録やログインは不要です。
             </p>
             <p className="inline-flex items-center gap-2 text-sm font-bold px-3.5 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/20 text-body mt-3">
-              <span aria-hidden="true">📅</span>
+              <AppIcon name="calendar" className="w-4 h-4 text-slate-600 dark:text-slate-300" />
               <span>
                 {formatJapaneseDate(MANUAL_UPDATED_AT)}
                 時点の内容です（機能の追加・改善にあわせて、画面や内容は随時更新されます）
@@ -118,7 +120,7 @@ export default function UserManual() {
         <div className="glass-panel rounded-2xl p-4 sm:p-5 border border-blue-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span aria-hidden="true">📄</span>
+              <AppIcon name="file-text" className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               <span>PDF版マニュアル（印刷・保存用）</span>
             </p>
             <p className="text-sm text-body leading-relaxed">
@@ -131,7 +133,7 @@ export default function UserManual() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors shrink-0"
           >
-            <span aria-hidden="true">📄</span>
+            <AppIcon name="file-text" className="w-4 h-4" />
             <span>PDF版マニュアルを開く（PDF・別タブ）</span>
             <span aria-hidden="true">↗</span>
           </a>
@@ -159,9 +161,10 @@ export default function UserManual() {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="px-3 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-blue-700 dark:text-blue-300 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-blue-700 dark:text-blue-300 transition-colors"
               >
-                ✕ 検索をクリア
+                <AppIcon name="x" className="w-3.5 h-3.5" />
+                <span>検索をクリア</span>
               </button>
             </div>
           )}
@@ -174,23 +177,26 @@ export default function UserManual() {
             className="glass-panel rounded-3xl p-5 sm:p-6 border border-white/50 dark:border-white/15 space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <p className="text-base font-bold tracking-tight">
-                🧭 やりたいことから探す（クリックで説明へ移動）
+              <p className="text-base font-bold tracking-tight flex items-center gap-2">
+                <AppIcon name="compass" className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <span>やりたいことから探す（クリックで説明へ移動）</span>
               </p>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => scrollToSection('manual-basics')}
-                  className="px-3.5 py-1.5 rounded-xl text-sm font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20 transition-colors"
                 >
-                  ✨ まず基本操作を見る
+                  <AppIcon name="sparkles" className="w-4 h-4" />
+                  <span>まず基本操作を見る</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollToSection('manual-faq')}
-                  className="px-3.5 py-1.5 rounded-xl text-sm font-bold bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-bold bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 transition-colors"
                 >
-                  ❓ 困ったとき（FAQ）
+                  <AppIcon name="help-circle" className="w-4 h-4" />
+                  <span>困ったとき（FAQ）</span>
                 </button>
               </div>
             </div>
@@ -207,7 +213,7 @@ export default function UserManual() {
                     {item.quickNeed}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 dark:text-blue-300 shrink-0">
-                    <span aria-hidden="true">{item.icon}</span>
+                    <AppIcon name={item.icon} className="w-4 h-4" />
                     <span>{item.title}</span>
                     {item.quickBadge && (
                       <span className="hidden sm:inline text-xs px-2 py-0.5 rounded bg-orange-500/15 text-orange-700 dark:text-orange-300">
@@ -225,9 +231,9 @@ export default function UserManual() {
       {/* 検索結果が0件の場合 */}
       {isSearching && totalMatches === 0 ? (
         <div className="glass-panel rounded-3xl p-10 text-center space-y-4 border border-white/50 dark:border-white/15">
-          <span aria-hidden="true" className="text-4xl block">
-            🔍
-          </span>
+          <div className="flex justify-center">
+            <AppIcon name="search-x" className="w-10 h-10 text-muted" />
+          </div>
           <p className="text-base font-bold">
             「{searchQuery.trim()}」に一致するマニュアル項目が見つかりませんでした。
           </p>
@@ -270,7 +276,7 @@ export default function UserManual() {
                 <ManualScreenshot
                   filename="02_menu.webp"
                   alt="ヘッダーメニューを開いた状態"
-                  caption="右上の「☰」ボタンを押すと、すべての画面へすぐ移動できます"
+                  caption="右上のメニューボタンを押すと、すべての画面へすぐ移動できます"
                   priority="lazy"
                 />
               </div>
@@ -278,8 +284,9 @@ export default function UserManual() {
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-base">
                 {manualBasicTips.map((tip) => (
                   <li key={tip.title} className="p-4 rounded-2xl bg-black/5 dark:bg-white/5">
-                    <strong className="block mb-1.5 text-slate-900 dark:text-white">
-                      <span aria-hidden="true">{tip.icon}</span> {tip.title}
+                    <strong className="flex items-center gap-2 mb-1.5 text-slate-900 dark:text-white">
+                      <AppIcon name={tip.icon} className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                      <span>{tip.title}</span>
                     </strong>
                     <span className="text-body">{tip.description}</span>
                   </li>

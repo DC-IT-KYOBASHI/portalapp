@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { TimerCard } from './components/TimerCard'
 import type { TimerData } from '../../types'
 import BackToHomeButton from '../../components/BackToHomeButton'
+import { AppIcon } from '../../components/AppIcon'
 
 const LOCAL_STORAGE_KEY = 'lolipop_portal_timers'
 const MAX_TIMERS = 4 // タイマーの最大数制限
@@ -68,7 +69,8 @@ export default function PomodoroTimer() {
         <div>
           <BackToHomeButton />
           <h2 className="text-3xl font-black tracking-tight flex items-center gap-2.5">
-            🍅 ポモドーロタイマー
+            <AppIcon name="timer" className="w-8 h-8 text-red-600 dark:text-red-400" />
+            <span>ポモドーロタイマー</span>
           </h2>
           <p className="text-base text-body mt-1.5">
             複数のタスクを並行して時間管理できます（最大{MAX_TIMERS}つまで）

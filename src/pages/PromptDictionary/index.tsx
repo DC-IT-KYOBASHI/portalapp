@@ -6,6 +6,7 @@ import { API_BASE_URL } from '../../config'
 import PromptModal from './components/PromptModal'
 import BackToHomeButton from '../../components/BackToHomeButton'
 import SearchInput from '../../components/SearchInput'
+import { AppIcon } from '../../components/AppIcon'
 
 export default function PromptDictionary() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -39,7 +40,10 @@ export default function PromptDictionary() {
       <aside className="w-full md:w-64 flex-shrink-0">
         <div className="glass-panel p-6 rounded-3xl sticky top-6">
           <BackToHomeButton className="mb-4" />
-          <h3 className="font-bold mb-4 text-muted text-base">📂 カテゴリ</h3>
+          <h3 className="font-bold mb-4 text-muted text-base flex items-center gap-2">
+            <AppIcon name="folder" className="w-4 h-4" />
+            <span>カテゴリ</span>
+          </h3>
           <nav className="flex flex-col gap-2">
             <button
               onClick={() => setSelectedCategory('すべて')}
@@ -74,15 +78,18 @@ export default function PromptDictionary() {
         <div className="mb-8">
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-2">
             <h2 className="text-3xl font-black tracking-tight flex items-center gap-3">
-              🤖 AIプロンプト逆引き辞典
+              <AppIcon name="prompts" className="w-8 h-8 text-purple-600 dark:text-purple-400" />
+              <span>AIプロンプト逆引き辞典</span>
             </h2>
             <a
               href={`${API_BASE_URL}?module=PromptDictionary`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
+              className="inline-flex items-center gap-1.5 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
             >
-              ✏️ プロンプトの追加・編集ページへ <span className="text-xs bg-red-500/10 text-red-600 dark:text-red-300 px-2 py-0.5 rounded ml-1 border border-red-500/20">内部NW専用</span>
+              <AppIcon name="pencil" className="w-4 h-4" />
+              <span>プロンプトの追加・編集ページへ</span>
+              <span className="text-xs bg-red-500/10 text-red-600 dark:text-red-300 px-2 py-0.5 rounded ml-1 border border-red-500/20">内部NW専用</span>
             </a>
           </div>
           <p className="text-base text-body mb-6 leading-relaxed">
@@ -106,19 +113,19 @@ export default function PromptDictionary() {
 
         {error && (
           <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 flex items-center gap-3 text-sm font-bold">
-            <span>⚠️</span>
+            <AppIcon name="alert-triangle" className="w-5 h-5" />
             <span>サーバーとの通信に失敗したため、ローカルに保持されている初期データを表示しています。（エラー: {error}）</span>
           </div>
         )}
 
         {isLoading ? (
           <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-70">
-            <div className="animate-spin text-4xl mb-4">⚙️</div>
+            <AppIcon name="loader" className="w-10 h-10 text-purple-600 dark:text-purple-400 animate-spin mb-4" />
             <p className="font-bold">データを読み込み中...</p>
           </div>
         ) : filteredPrompts.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-50">
-            <span className="text-4xl mb-4">🥲</span>
+          <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-60">
+            <AppIcon name="search-x" className="w-10 h-10 text-muted mb-4" />
             <p className="font-bold">該当するプロンプトが見つかりませんでした。</p>
             <p className="text-sm mt-2">
               別のキーワードで検索するか、カテゴリを「すべて」にしてください。

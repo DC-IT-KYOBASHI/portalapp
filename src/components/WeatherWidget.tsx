@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { fetchWeatherDataFromJMA } from '../pages/Weather/services/jmaApi'
+import { fetchWeatherDataFromJMA, getWeatherEmoji } from '../pages/Weather/services/jmaApi'
 import type { WeatherFullData } from '../pages/Weather/types'
+import { AppIcon, WeatherIcon } from './AppIcon'
 
 export default function WeatherWidget() {
   const [data, setData] = useState<WeatherFullData | null>(null)
@@ -29,7 +30,7 @@ export default function WeatherWidget() {
     return (
       <div className="glass-panel rounded-2xl p-4 flex items-center justify-between border border-white/40 dark:border-white/10 animate-pulse">
         <div className="flex items-center gap-3">
-          <span className="text-2xl">⛅</span>
+          <AppIcon name="weather" className="w-6 h-6 text-sky-600 dark:text-sky-400" />
           <span className="text-sm text-muted font-bold">大阪市の天気を読み込み中...</span>
         </div>
       </div>
@@ -40,6 +41,7 @@ export default function WeatherWidget() {
 
   // 警報・注意報の件数
   const warningCount = data.warnings.length
+  const todayIcon = data.today.weatherIcon ?? getWeatherEmoji(data.today.weatherCode).icon
 
   return (
     <Link
@@ -49,8 +51,8 @@ export default function WeatherWidget() {
     >
       {/* 左側：エリアと天気・気温 */}
       <div className="flex items-center gap-3.5">
-        <div className="text-3xl p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 group-hover:scale-110 transition-transform">
-          {data.today.weatherEmoji}
+        <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/15 group-hover:scale-110 transition-transform">
+          <WeatherIcon type={todayIcon} className="w-8 h-8" />
         </div>
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -74,8 +76,9 @@ export default function WeatherWidget() {
               </span>
             )}
             {data.current?.pressure && (
-              <span className="text-sm text-muted">
-                🎈 {data.current.pressure}hPa
+              <span className="inline-flex items-center gap-1 text-sm text-muted">
+                <AppIcon name="gauge" className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                <span>{data.current.pressure}hPa</span>
               </span>
             )}
           </div>
@@ -89,7 +92,7 @@ export default function WeatherWidget() {
             {data.warnings.map((w, idx) => (
               <span
                 key={idx}
-                className={`text-xs px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shadow-sm ${
+                className={`text-xs px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 shadow-sm ${
                   w.type === 'special'
                     ? 'bg-purple-600 text-white animate-pulse'
                     : w.type === 'warning'
@@ -97,14 +100,15 @@ export default function WeatherWidget() {
                     : 'bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/30'
                 }`}
               >
-                <span>⚠️</span>
+                <AppIcon name="alert-triangle" className="w-3.5 h-3.5" />
                 <span>{w.name}</span>
               </span>
             ))}
           </div>
         ) : (
-          <span className="text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full font-bold">
-            🟢 警報・注意報なし
+          <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full font-bold">
+            <AppIcon name="check-circle" className="w-3.5 h-3.5" />
+            <span>警報・注意報なし</span>
           </span>
         )}
 
