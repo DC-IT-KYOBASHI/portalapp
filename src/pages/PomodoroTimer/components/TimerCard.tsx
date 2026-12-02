@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import type { TimerData } from '../../../types'
 import { AppIcon } from '../../../components/AppIcon'
 
@@ -25,6 +25,14 @@ export const TimerCard: React.FC<TimerCardProps> = ({ data, onDelete, onUpdate }
   const [editWorkMinutes, setEditWorkMinutes] = useState(data.workMinutes)
   const [editBreakMinutes, setEditBreakMinutes] = useState(data.breakMinutes)
 
+  // 最新値への参照（タイマーtickごとの不要な再登録を防止）
+  const latestDataRef = useRef(data)
+  const latestOnUpdateRef = useRef(onUpdate)
+  useEffect(() => {
+    latestDataRef.current = data
+    latestOnUpdateRef.current = onUpdate
+  }, [data, onUpdate])
+
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | null = null
 
@@ -32,8 +40,9 @@ export const TimerCard: React.FC<TimerCardProps> = ({ data, onDelete, onUpdate }
       interval = setInterval(() => {
         setTimeLeft((time) => {
           const newTime = time - 1
-          onUpdate(data.id, {
-            ...data,
+          const current = latestDataRef.current
+          latestOnUpdateRef.current(current.id, {
+            ...current,
             timeLeft: newTime,
             isActive: true,
             isWorkMode,
@@ -44,18 +53,19 @@ export const TimerCard: React.FC<TimerCardProps> = ({ data, onDelete, onUpdate }
       }, 1000)
     } else if (isActive && timeLeft === 0) {
       setIsActive(false)
+      const current = latestDataRef.current
       const nextIsWorkMode = !isWorkMode
       alert(
         isWorkMode
-          ? `「${data.taskName || 'タスク'}」の作業が終了しました！休憩しましょう。`
+          ? `「${current.taskName || 'タスク'}」の作業が終了しました！休憩しましょう。`
           : `休憩終了です！作業に戻りましょう。`
       )
       setIsWorkMode(nextIsWorkMode)
-      const nextTime = nextIsWorkMode ? data.workMinutes * 60 : data.breakMinutes * 60
+      const nextTime = nextIsWorkMode ? current.workMinutes * 60 : current.breakMinutes * 60
       setTimeLeft(nextTime)
-      
-      onUpdate(data.id, {
-        ...data,
+
+      latestOnUpdateRef.current(current.id, {
+        ...current,
         timeLeft: nextTime,
         isActive: false,
         isWorkMode: nextIsWorkMode,
@@ -66,7 +76,7 @@ export const TimerCard: React.FC<TimerCardProps> = ({ data, onDelete, onUpdate }
     return () => {
       if (interval) clearInterval(interval)
     }
-  }, [isActive, timeLeft, isWorkMode, data.workMinutes, data.breakMinutes, data.taskName])
+  }, [isActive, timeLeft, isWorkMode])
 
   const toggleTimer = () => {
     const nextActive = !isActive

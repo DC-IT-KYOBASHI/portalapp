@@ -2,11 +2,16 @@ import { useEffect, useState, useMemo } from 'react'
 import { promptCategories, type PromptCategory, initialPrompts } from './data/prompts'
 import type { PromptData } from '../../types'
 import { useApi } from '../../hooks/useApi'
-import { API_BASE_URL } from '../../config'
 import PromptModal from './components/PromptModal'
 import BackToHomeButton from '../../components/BackToHomeButton'
 import SearchInput from '../../components/SearchInput'
 import { AppIcon } from '../../components/AppIcon'
+import {
+  AdminEditLink,
+  ApiFallbackBanner,
+  EmptyStateCard,
+  LoadingStateCard,
+} from '../../components/DataPagePrimitives'
 
 export default function PromptDictionary() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -81,16 +86,7 @@ export default function PromptDictionary() {
               <AppIcon name="prompts" className="w-8 h-8 text-purple-600 dark:text-purple-400" />
               <span>AIプロンプト逆引き辞典</span>
             </h2>
-            <a
-              href={`${API_BASE_URL}?module=PromptDictionary`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
-            >
-              <AppIcon name="pencil" className="w-4 h-4" />
-              <span>プロンプトの追加・編集ページへ</span>
-              <span className="text-xs bg-red-500/10 text-red-600 dark:text-red-300 px-2 py-0.5 rounded ml-1 border border-red-500/20">内部NW専用</span>
-            </a>
+            <AdminEditLink module="PromptDictionary" label="プロンプトの追加・編集ページへ" />
           </div>
           <p className="text-base text-body mb-6 leading-relaxed">
             やりたい事から、効果的なAIへの指示（プロンプト）を探せます。
@@ -112,25 +108,17 @@ export default function PromptDictionary() {
         </div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 flex items-center gap-3 text-sm font-bold">
-            <AppIcon name="alert-triangle" className="w-5 h-5" />
-            <span>サーバーとの通信に失敗したため、ローカルに保持されている初期データを表示しています。（エラー: {error}）</span>
-          </div>
+          <ApiFallbackBanner error={error} fallbackSource="ローカルに保持されている初期データ" />
         )}
 
         {isLoading ? (
-          <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-70">
-            <AppIcon name="loader" className="w-10 h-10 text-purple-600 dark:text-purple-400 animate-spin mb-4" />
-            <p className="font-bold">データを読み込み中...</p>
-          </div>
+          <LoadingStateCard iconColorClass="text-purple-600 dark:text-purple-400" />
         ) : filteredPrompts.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-60">
-            <AppIcon name="search-x" className="w-10 h-10 text-muted mb-4" />
-            <p className="font-bold">該当するプロンプトが見つかりませんでした。</p>
-            <p className="text-sm mt-2">
-              別のキーワードで検索するか、カテゴリを「すべて」にしてください。
-            </p>
-          </div>
+          <EmptyStateCard
+            icon="search-x"
+            title="該当するプロンプトが見つかりませんでした。"
+            hint="別のキーワードで検索するか、カテゴリを「すべて」にしてください。"
+          />
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
             {filteredPrompts.map((prompt) => (

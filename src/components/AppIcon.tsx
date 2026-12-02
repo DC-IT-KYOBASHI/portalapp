@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import {
   AlertCircle,
   AlertTriangle,
+  ArrowUp,
   BookMarked,
   BookOpen,
   Bot,
@@ -11,7 +12,6 @@ import {
   Calendar,
   Check,
   CheckCircle2,
-  ChevronRight,
   ClipboardList,
   Clock,
   Cloud,
@@ -19,28 +19,20 @@ import {
   CloudSnow,
   CloudSun,
   CloudSunRain,
-  Compass,
   Copy,
-  CornerUpLeft,
-  Download,
-  ExternalLink,
   FileText,
   Folder,
   FolderGit2,
   Gauge,
   Globe,
   GraduationCap,
-  HelpCircle,
   History,
   Home,
-  Image,
   JapaneseYen,
   Landmark,
   Lightbulb,
   Loader2,
-  Lock,
   Megaphone,
-  Menu,
   MessageSquarePlus,
   Monitor,
   Moon,
@@ -49,7 +41,6 @@ import {
   Search,
   SearchX,
   Settings,
-  ShieldCheck,
   Snowflake,
   Sparkles,
   SquarePen,
@@ -103,7 +94,6 @@ const ICON_MAP = {
   'clipboard-list': ClipboardList,
   'book-marked': BookMarked,
   user: User,
-  image: Image,
   bug: Bug,
   gauge: Gauge,
   clock: Clock,
@@ -112,15 +102,7 @@ const ICON_MAP = {
   umbrella: Umbrella,
   refresh: RefreshCw,
   loader: Loader2,
-  compass: Compass,
-  'help-circle': HelpCircle,
-  lock: Lock,
-  'shield-check': ShieldCheck,
-  menu: Menu,
-  'corner-up-left': CornerUpLeft,
-  'chevron-right': ChevronRight,
-  'external-link': ExternalLink,
-  download: Download,
+  'arrow-up': ArrowUp,
 } as const satisfies Record<string, ComponentType<LucideProps>>
 
 export type AppIconName = keyof typeof ICON_MAP
@@ -134,6 +116,7 @@ interface AppIconProps {
 /**
  * ポータル共通の幾何学SVGアイコン（Lucideベース）
  * 装飾用途のため aria-hidden="true" / focusable="false" / shrink-0 を標準付与します。
+ * ※ UserManual ページ専用のアイコンは初期チャンク肥大化を防ぐため ManualIcon.tsx に分離しています。
  */
 export function AppIcon({
   name,

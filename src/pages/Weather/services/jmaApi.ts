@@ -84,6 +84,16 @@ export function getWeatherEmoji(code: string): { emoji: string; icon: WeatherIco
 }
 
 /**
+ * キャッシュ互換（weatherIcon未保存の旧キャッシュ）を考慮して天気アイコン種別を解決
+ */
+export function resolveWeatherIcon(
+  weatherIcon: WeatherIconType | undefined,
+  weatherCode: string
+): WeatherIconType {
+  return weatherIcon ?? getWeatherEmoji(weatherCode).icon
+}
+
+/**
  * 警報・注意報コードから名称と種別を取得
  */
 export function parseWarningCode(code: string): { name: string; type: 'special' | 'warning' | 'advisory' } {

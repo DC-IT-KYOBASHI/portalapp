@@ -1,5 +1,5 @@
 import type { CurrentObservation, DailyForecast } from '../types'
-import { getWeatherEmoji } from '../services/jmaApi'
+import { resolveWeatherIcon } from '../services/jmaApi'
 import { AppIcon, WeatherIcon } from '../../../components/AppIcon'
 
 interface Props {
@@ -46,7 +46,7 @@ export default function CurrentWeatherCard({ current, today, cityName }: Props) 
   }
 
   const pressureInfo = getPressureBadge(current?.pressureStatus)
-  const todayIcon = today.weatherIcon ?? getWeatherEmoji(today.weatherCode).icon
+  const todayIcon = resolveWeatherIcon(today.weatherIcon, today.weatherCode)
 
   return (
     <div className="glass-panel p-6 rounded-3xl border border-white/40 dark:border-white/10 shadow-lg relative overflow-hidden">

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { fetchWeatherDataFromJMA, getWeatherEmoji } from '../pages/Weather/services/jmaApi'
+import { fetchWeatherDataFromJMA, resolveWeatherIcon } from '../pages/Weather/services/jmaApi'
 import type { WeatherFullData } from '../pages/Weather/types'
 import { AppIcon, WeatherIcon } from './AppIcon'
 
@@ -41,7 +41,7 @@ export default function WeatherWidget() {
 
   // 警報・注意報の件数
   const warningCount = data.warnings.length
-  const todayIcon = data.today.weatherIcon ?? getWeatherEmoji(data.today.weatherCode).icon
+  const todayIcon = resolveWeatherIcon(data.today.weatherIcon, data.today.weatherCode)
 
   return (
     <Link
