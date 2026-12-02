@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import type { TimerData } from '../../../types'
+import { AppIcon } from '../../../components/AppIcon'
 
 interface TimerCardProps {
   data: TimerData
@@ -135,23 +136,28 @@ export const TimerCard: React.FC<TimerCardProps> = ({ data, onDelete, onUpdate }
     <div className="glass-panel rounded-3xl p-6 flex flex-col items-center space-y-4 relative overflow-hidden transition-all duration-300 w-full max-w-sm">
       {/* 削除ボタン */}
       <button
+        type="button"
         onClick={() => onDelete(data.id)}
         className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors"
+        aria-label="タイマーを削除"
         title="タイマーを削除"
       >
-        ✕
+        <AppIcon name="x" className="w-4 h-4" />
       </button>
 
       {/* 設定ボタン */}
       <button
+        type="button"
         onClick={() => {
           setIsEditing(!isEditing)
           setIsActive(false)
         }}
-        className="absolute top-4 left-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-300 hover:bg-slate-500 hover:text-white transition-colors text-lg"
+        className="absolute top-4 left-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-300 hover:bg-slate-500 hover:text-white transition-colors"
+        aria-label="時間の設定"
+        aria-pressed={isEditing}
         title="時間の設定"
       >
-        ⚙
+        <AppIcon name="settings" className="w-4 h-4" />
       </button>
 
       {isEditing ? (

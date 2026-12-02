@@ -1,4 +1,5 @@
 import type { WeatherWarningItem } from '../types'
+import { AppIcon } from '../../../components/AppIcon'
 
 interface Props {
   warnings: WeatherWarningItem[]
@@ -16,7 +17,7 @@ export default function WarningAlertBanner({ warnings, headlineText }: Props) {
     <div className="glass-panel p-5 rounded-3xl border border-white/40 dark:border-white/10 shadow-md">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-xl">⚠️</span>
+          <AppIcon name="alert-triangle" className="w-5 h-5 text-amber-600 dark:text-amber-400" />
           <h3 className="font-bold text-lg">大阪市 気象警報・注意報 発表状況</h3>
         </div>
         <span className="text-sm text-muted">気象庁 発表</span>
@@ -24,14 +25,15 @@ export default function WarningAlertBanner({ warnings, headlineText }: Props) {
 
       {/* 気象庁の見出し文があれば表示 */}
       {headlineText && (
-        <p className="text-sm font-bold text-body mb-3 bg-black/5 dark:bg-white/5 p-3 rounded-xl border border-black/5 dark:border-white/10">
-          📢 {headlineText}
+        <p className="text-sm font-bold text-body mb-3 bg-black/5 dark:bg-white/5 p-3 rounded-xl border border-black/5 dark:border-white/10 flex items-start gap-2">
+          <AppIcon name="megaphone" className="w-4 h-4 mt-0.5 text-sky-600 dark:text-sky-400" />
+          <span>{headlineText}</span>
         </p>
       )}
 
       {!hasAnyWarning ? (
         <div className="flex items-center gap-3 p-4 bg-emerald-500/10 border border-emerald-500/25 rounded-2xl text-emerald-800 dark:text-emerald-200">
-          <span className="text-2xl">🟢</span>
+          <AppIcon name="check-circle" className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
           <div>
             <div className="text-base font-bold">現在、大阪市に発表されている警報・注意報はありません。</div>
             <div className="text-sm mt-0.5">安全な気象状況です。</div>
@@ -62,8 +64,9 @@ export default function WarningAlertBanner({ warnings, headlineText }: Props) {
           {/* 警報 */}
           {alerts.length > 0 && (
             <div className="p-3.5 bg-rose-500/10 border border-rose-500/30 rounded-2xl">
-              <div className="text-sm font-bold text-rose-800 dark:text-rose-200 mb-1.5">
-                🔴 【警報】重大な災害に警戒してください
+              <div className="text-sm font-bold text-rose-800 dark:text-rose-200 mb-1.5 flex items-center gap-1.5">
+                <AppIcon name="alert-circle" className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                <span>【警報】重大な災害に警戒してください</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {alerts.map((w, idx) => (
@@ -81,8 +84,9 @@ export default function WarningAlertBanner({ warnings, headlineText }: Props) {
           {/* 注意報 */}
           {advisories.length > 0 && (
             <div className="p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl">
-              <div className="text-sm font-bold text-amber-900 dark:text-amber-200 mb-1.5">
-                🟡 【注意報】気象災害にご注意ください
+              <div className="text-sm font-bold text-amber-900 dark:text-amber-200 mb-1.5 flex items-center gap-1.5">
+                <AppIcon name="alert-triangle" className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <span>【注意報】気象災害にご注意ください</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {advisories.map((w, idx) => (
@@ -108,8 +112,9 @@ export default function WarningAlertBanner({ warnings, headlineText }: Props) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 dark:text-blue-300 hover:underline bg-blue-500/10 px-3.5 py-1.5 rounded-xl border border-blue-500/20 transition-all hover:bg-blue-500/20"
         >
-          <span>🌐 気象庁公式「大阪市の防災情報」を開く</span>
-          <span className="text-xs">↗</span>
+          <AppIcon name="globe" className="w-4 h-4" />
+          <span>気象庁公式「大阪市の防災情報」を開く</span>
+          <span aria-hidden="true" className="text-xs">↗</span>
         </a>
       </div>
     </div>

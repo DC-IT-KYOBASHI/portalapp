@@ -10,6 +10,7 @@ import Changelog from './pages/Changelog'
 import Weather from './pages/Weather'
 import Header from './components/Header'
 import ScrollToTopButton from './components/ScrollToTopButton'
+import { AppIcon } from './components/AppIcon'
 
 const UserManual = lazy(() => import('./pages/UserManual'))
 
@@ -52,9 +53,7 @@ function App() {
                     aria-live="polite"
                     className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center gap-3 opacity-75"
                   >
-                    <span aria-hidden="true" className="text-3xl animate-pulse">
-                      📘
-                    </span>
+                    <AppIcon name="manual" className="w-8 h-8 text-cyan-600 dark:text-cyan-400 animate-pulse" />
                     <p className="font-bold text-sm">使い方マニュアルを読み込んでいます...</p>
                   </div>
                 }

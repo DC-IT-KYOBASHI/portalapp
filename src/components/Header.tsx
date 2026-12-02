@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { API_BASE_URL, APP_CONFIG } from '../config'
+import { AppIcon, type AppIconName } from './AppIcon'
 
 /**
  * 【共通コンポーネント】 アプリ全画面共通ヘッダー
@@ -9,8 +10,8 @@ import { API_BASE_URL, APP_CONFIG } from '../config'
  * 
  * [新しいアプリを追加した際のメニュー登録方法]
  * 1. 新しい画面のコンポーネントを作成し、App.tsxの `<Routes>` に追加する。
- * 2. 下記の `menuItems` 配列に、新しい画面の名前とパス（URL）を追加する。
- *    （例: { name: '日報ジェネレーター', path: '/nippo', icon: '📝' }）
+ * 2. 下記の `menuItems` 配列に、新しい画面の名前・パス（URL）・アイコン名を追加する。
+ *    （例: { name: '日報ジェネレーター', path: '/nippo', icon: 'file-text' }）
  * これだけで、PC版のリンクとスマホ版のハンバーガーメニューの両方に自動的に追加されます。
  */
 export default function Header() {
@@ -31,17 +32,17 @@ export default function Header() {
 
   // --- ナビゲーションメニューの定義 ---
   // アプリが増えたら、ここに要素を追加するだけで自動的にメニューが拡張されます
-  const menuItems: Array<{ name: string; icon: string; path?: string; href?: string }> = [
-    { name: 'ホーム', path: '/', icon: '🏠' },
-    { name: 'お天気・防災', path: '/weather', icon: '⛅' },
-    { name: 'ポモドーロ', path: '/pomodoro', icon: '🍅' },
-    { name: 'プロンプト辞典', path: '/prompts', icon: '🤖' },
-    { name: '資格学習ナビ', path: '/certifications', icon: '🎓' },
-    { name: 'エアレジCSV統合', href: `${import.meta.env.BASE_URL}airregi-csv/index.html`, icon: '🧾' },
-    { name: 'ポートフォリオ一覧', path: '/portfolios', icon: '💼' },
-    { name: '使い方マニュアル', path: '/manual', icon: '📘' },
-    { name: '不具合報告・要望', path: '/feedback', icon: '📮' },
-    { name: '更新履歴', path: '/changelog', icon: '📝' },
+  const menuItems: Array<{ name: string; icon: AppIconName; iconColor: string; path?: string; href?: string }> = [
+    { name: 'ホーム', path: '/', icon: 'home', iconColor: 'text-slate-600 dark:text-slate-300' },
+    { name: 'お天気・防災', path: '/weather', icon: 'weather', iconColor: 'text-sky-600 dark:text-sky-400' },
+    { name: 'ポモドーロ', path: '/pomodoro', icon: 'timer', iconColor: 'text-red-600 dark:text-red-400' },
+    { name: 'プロンプト辞典', path: '/prompts', icon: 'prompts', iconColor: 'text-purple-600 dark:text-purple-400' },
+    { name: '資格学習ナビ', path: '/certifications', icon: 'certifications', iconColor: 'text-emerald-600 dark:text-emerald-400' },
+    { name: 'エアレジCSV統合', href: `${import.meta.env.BASE_URL}airregi-csv/index.html`, icon: 'airregi', iconColor: 'text-orange-600 dark:text-orange-400' },
+    { name: 'ポートフォリオ一覧', path: '/portfolios', icon: 'portfolios', iconColor: 'text-indigo-600 dark:text-indigo-400' },
+    { name: '使い方マニュアル', path: '/manual', icon: 'manual', iconColor: 'text-cyan-700 dark:text-cyan-400' },
+    { name: '不具合報告・要望', path: '/feedback', icon: 'feedback', iconColor: 'text-teal-600 dark:text-teal-400' },
+    { name: '更新履歴', path: '/changelog', icon: 'changelog', iconColor: 'text-slate-600 dark:text-slate-300' },
   ]
 
   // メニューを開閉する関数
@@ -62,7 +63,10 @@ export default function Header() {
             to="/"
             className="text-base sm:text-xl md:text-2xl font-bold tracking-normal sm:tracking-wide flex items-center gap-1.5 sm:gap-3 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap"
           >
-            <span className="text-xl sm:text-3xl shrink-0">✨</span>
+            <AppIcon
+              name="sparkles"
+              className="w-5 h-5 sm:w-7 sm:h-7 text-amber-500 dark:text-amber-400"
+            />
             <span className="hidden sm:inline">
               {APP_CONFIG.PORTAL_NAME}
             </span>
@@ -78,11 +82,13 @@ export default function Header() {
           
           {/* ダークモード切り替えボタン */}
           <button
+            type="button"
             onClick={() => setIsDarkMode(!isDarkMode)}
-            className="p-2 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition-colors"
-            title="テーマ切り替え"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-slate-700 dark:text-amber-300 transition-colors"
+            aria-label={isDarkMode ? 'ライトモードに切り替え' : 'ダークモードに切り替え'}
+            aria-pressed={isDarkMode}
           >
-            {isDarkMode ? '☀️' : '🌙'}
+            <AppIcon name={isDarkMode ? 'sun' : 'moon'} className="w-5 h-5" />
           </button>
 
           {/* ハンバーガーボタン（常に表示） */}
@@ -114,7 +120,7 @@ export default function Header() {
                 className="p-3 rounded-xl font-bold flex items-center justify-between transition-colors hover:bg-slate-100 dark:hover:bg-white/5"
               >
                 <span className="flex items-center gap-3">
-                  <span className="text-xl">{item.icon}</span>
+                  <AppIcon name={item.icon} className={`w-5 h-5 ${item.iconColor}`} />
                   {item.name}
                   <span className="sr-only">（新しいタブで開く）</span>
                 </span>
@@ -132,7 +138,10 @@ export default function Header() {
                     : 'hover:bg-slate-100 dark:hover:bg-white/5'
                   }`}
               >
-                <span className="text-xl">{item.icon}</span>
+                <AppIcon
+                  name={item.icon}
+                  className={`w-5 h-5 ${location.pathname === item.path ? 'text-current' : item.iconColor}`}
+                />
                 {item.name}
               </Link>
             )
@@ -148,7 +157,10 @@ export default function Header() {
             className="p-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-between gap-2 transition-colors group"
           >
             <div className="flex items-center gap-3">
-              <span className="text-xl group-hover:scale-110 transition-transform">🏢</span>
+              <AppIcon
+                name="building"
+                className="w-5 h-5 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform"
+              />
               <span className="text-base font-bold">システム情報部 総合ポータル</span>
             </div>
             <span className="text-xs bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-0.5 rounded font-bold shrink-0">

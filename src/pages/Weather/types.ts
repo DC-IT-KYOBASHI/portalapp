@@ -1,3 +1,5 @@
+import type { WeatherIconType } from '../../components/AppIcon'
+
 /**
  * 気象庁APIおよびアプリ内で扱う天気・気圧・警報データの型定義
  */
@@ -22,6 +24,7 @@ export interface DailyForecast {
   weatherText: string
   weatherCode: string
   weatherEmoji: string
+  weatherIcon?: WeatherIconType
   wind: string
   wave: string
   tempMin: string | null
@@ -35,6 +38,7 @@ export interface WeeklyForecastItem {
   dayOfWeek: string
   weatherCode: string
   weatherEmoji: string
+  weatherIcon?: WeatherIconType
   weatherText: string
   tempMin: string
   tempMax: string

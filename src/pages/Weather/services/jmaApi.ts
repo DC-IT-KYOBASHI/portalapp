@@ -6,6 +6,7 @@ import type {
   CurrentObservation,
   PopTimeSlot,
 } from '../types'
+import type { WeatherIconType } from '../../../components/AppIcon'
 
 /**
  * 気象庁 (JMA) API 設定および定数
@@ -30,42 +31,42 @@ export const JMA_CONFIG = {
 } as const
 
 /**
- * 天気コード（Telops Code）から絵文字と簡易テキストを判定
+ * 天気コード（Telops Code）から幾何学アイコン種別・互換絵文字・簡易テキストを判定
  */
-export function getWeatherEmoji(code: string): { emoji: string; shortText: string } {
+export function getWeatherEmoji(code: string): { emoji: string; icon: WeatherIconType; shortText: string } {
   const c = code.trim()
 
   // 代表的な気象庁天気コード辞書
-  const telopsMap: Record<string, { emoji: string; shortText: string }> = {
-    '100': { emoji: '☀️', shortText: '晴れ' },
-    '101': { emoji: '🌤️', shortText: '晴れ時々くもり' },
-    '102': { emoji: '🌦️', shortText: '晴れ一時雨' },
-    '104': { emoji: '🌨️', shortText: '晴れ一時雪' },
-    '110': { emoji: '🌤️', shortText: '晴れのちくもり' },
-    '111': { emoji: '⛅', shortText: '晴れのちくもり' },
-    '112': { emoji: '🌦️', shortText: '晴れのち雨' },
-    '115': { emoji: '🌧️', shortText: '晴れのち雨' },
-    '200': { emoji: '☁️', shortText: 'くもり' },
-    '201': { emoji: '🌤️', shortText: 'くもり時々晴れ' },
-    '202': { emoji: '🌧️', shortText: 'くもり一時雨' },
-    '203': { emoji: '🌧️', shortText: 'くもり時々雨' },
-    '204': { emoji: '🌨️', shortText: 'くもり一時雪' },
-    '210': { emoji: '🌤️', shortText: 'くもりのち晴れ' },
-    '211': { emoji: '🌤️', shortText: 'くもりのち晴れ' },
-    '212': { emoji: '🌧️', shortText: 'くもりのち雨' },
-    '214': { emoji: '🌧️', shortText: 'くもりのち雨' },
-    '300': { emoji: '🌧️', shortText: '雨' },
-    '301': { emoji: '🌦️', shortText: '雨時々晴れ' },
-    '302': { emoji: '🌧️', shortText: '雨時々くもり' },
-    '303': { emoji: '🌨️', shortText: '雨時々雪' },
-    '311': { emoji: '🌦️', shortText: '雨のち晴れ' },
-    '313': { emoji: '🌧️', shortText: '雨のちくもり' },
-    '314': { emoji: '🌨️', shortText: '雨のち雪' },
-    '400': { emoji: '☃️', shortText: '雪' },
-    '401': { emoji: '🌤️', shortText: '雪時々晴れ' },
-    '402': { emoji: '🌧️', shortText: '雪時々雨' },
-    '411': { emoji: '🌤️', shortText: '雪のち晴れ' },
-    '413': { emoji: '🌧️', shortText: '雪のち雨' },
+  const telopsMap: Record<string, { emoji: string; icon: WeatherIconType; shortText: string }> = {
+    '100': { emoji: '☀️', icon: 'sun', shortText: '晴れ' },
+    '101': { emoji: '🌤️', icon: 'cloud-sun', shortText: '晴れ時々くもり' },
+    '102': { emoji: '🌦️', icon: 'cloud-sun-rain', shortText: '晴れ一時雨' },
+    '104': { emoji: '🌨️', icon: 'cloud-snow', shortText: '晴れ一時雪' },
+    '110': { emoji: '🌤️', icon: 'cloud-sun', shortText: '晴れのちくもり' },
+    '111': { emoji: '⛅', icon: 'cloud-sun', shortText: '晴れのちくもり' },
+    '112': { emoji: '🌦️', icon: 'cloud-sun-rain', shortText: '晴れのち雨' },
+    '115': { emoji: '🌧️', icon: 'cloud-rain', shortText: '晴れのち雨' },
+    '200': { emoji: '☁️', icon: 'cloud', shortText: 'くもり' },
+    '201': { emoji: '🌤️', icon: 'cloud-sun', shortText: 'くもり時々晴れ' },
+    '202': { emoji: '🌧️', icon: 'cloud-rain', shortText: 'くもり一時雨' },
+    '203': { emoji: '🌧️', icon: 'cloud-rain', shortText: 'くもり時々雨' },
+    '204': { emoji: '🌨️', icon: 'cloud-snow', shortText: 'くもり一時雪' },
+    '210': { emoji: '🌤️', icon: 'cloud-sun', shortText: 'くもりのち晴れ' },
+    '211': { emoji: '🌤️', icon: 'cloud-sun', shortText: 'くもりのち晴れ' },
+    '212': { emoji: '🌧️', icon: 'cloud-rain', shortText: 'くもりのち雨' },
+    '214': { emoji: '🌧️', icon: 'cloud-rain', shortText: 'くもりのち雨' },
+    '300': { emoji: '🌧️', icon: 'cloud-rain', shortText: '雨' },
+    '301': { emoji: '🌦️', icon: 'cloud-sun-rain', shortText: '雨時々晴れ' },
+    '302': { emoji: '🌧️', icon: 'cloud-rain', shortText: '雨時々くもり' },
+    '303': { emoji: '🌨️', icon: 'cloud-snow', shortText: '雨時々雪' },
+    '311': { emoji: '🌦️', icon: 'cloud-sun-rain', shortText: '雨のち晴れ' },
+    '313': { emoji: '🌧️', icon: 'cloud-rain', shortText: '雨のちくもり' },
+    '314': { emoji: '🌨️', icon: 'cloud-snow', shortText: '雨のち雪' },
+    '400': { emoji: '☃️', icon: 'snowflake', shortText: '雪' },
+    '401': { emoji: '🌤️', icon: 'cloud-sun', shortText: '雪時々晴れ' },
+    '402': { emoji: '🌧️', icon: 'cloud-rain', shortText: '雪時々雨' },
+    '411': { emoji: '🌤️', icon: 'cloud-sun', shortText: '雪のち晴れ' },
+    '413': { emoji: '🌧️', icon: 'cloud-rain', shortText: '雪のち雨' },
   }
 
   if (telopsMap[c]) {
@@ -74,12 +75,12 @@ export function getWeatherEmoji(code: string): { emoji: string; shortText: strin
 
   // 辞書にない場合のフォールバック判定
   const first = c.charAt(0)
-  if (first === '1') return { emoji: '☀️', shortText: '晴れ' }
-  if (first === '2') return { emoji: '☁️', shortText: 'くもり' }
-  if (first === '3') return { emoji: '🌧️', shortText: '雨' }
-  if (first === '4') return { emoji: '☃️', shortText: '雪' }
+  if (first === '1') return { emoji: '☀️', icon: 'sun', shortText: '晴れ' }
+  if (first === '2') return { emoji: '☁️', icon: 'cloud', shortText: 'くもり' }
+  if (first === '3') return { emoji: '🌧️', icon: 'cloud-rain', shortText: '雨' }
+  if (first === '4') return { emoji: '☃️', icon: 'snowflake', shortText: '雪' }
 
-  return { emoji: '⛅', shortText: 'くもり時々晴れ' }
+  return { emoji: '⛅', icon: 'cloud-sun', shortText: 'くもり時々晴れ' }
 }
 
 /**
@@ -247,7 +248,9 @@ function parseDailyForecast(shortForecast: any): { today: DailyForecast; tomorro
   const todayWeatherText = osakaAreaWeather.weathers?.[0] || '晴れ'
   const todayWind = osakaAreaWeather.winds?.[0] || ''
   const todayWave = osakaAreaWeather.waves?.[0] || ''
-  const todayEmoji = getWeatherEmoji(todayCode).emoji
+  const todayWeatherMeta = getWeatherEmoji(todayCode)
+  const todayEmoji = todayWeatherMeta.emoji
+  const todayIcon = todayWeatherMeta.icon
 
   // 降水確率 (POP)
   const popSeries = shortForecast.timeSeries[1]
@@ -323,6 +326,7 @@ function parseDailyForecast(shortForecast: any): { today: DailyForecast; tomorro
     weatherText: todayWeatherText,
     weatherCode: todayCode,
     weatherEmoji: todayEmoji,
+    weatherIcon: todayIcon,
     wind: todayWind,
     wave: todayWave,
     tempMin: todayTempMin,
@@ -336,7 +340,9 @@ function parseDailyForecast(shortForecast: any): { today: DailyForecast; tomorro
     const tomorrowText = osakaAreaWeather.weathers?.[1] || ''
     const tomorrowWind = osakaAreaWeather.winds?.[1] || ''
     const tomorrowWave = osakaAreaWeather.waves?.[1] || ''
-    const tomorrowEmoji = getWeatherEmoji(tomorrowCode).emoji
+    const tomorrowWeatherMeta = getWeatherEmoji(tomorrowCode)
+    const tomorrowEmoji = tomorrowWeatherMeta.emoji
+    const tomorrowIcon = tomorrowWeatherMeta.icon
     
     const tomorrowDate = new Date()
     tomorrowDate.setDate(tomorrowDate.getDate() + 1)
@@ -346,6 +352,7 @@ function parseDailyForecast(shortForecast: any): { today: DailyForecast; tomorro
       weatherText: tomorrowText,
       weatherCode: tomorrowCode,
       weatherEmoji: tomorrowEmoji,
+      weatherIcon: tomorrowIcon,
       wind: tomorrowWind,
       wave: tomorrowWave,
       tempMin: tomorrowTempMin,
@@ -392,6 +399,7 @@ function parseWeeklyForecast(weeklyData: any): WeeklyForecastItem[] {
         dayOfWeek: dayStr,
         weatherCode: code,
         weatherEmoji: emojiObj.emoji,
+        weatherIcon: emojiObj.icon,
         weatherText: emojiObj.shortText,
         tempMin: minT !== '-' ? `${minT}℃` : '-',
         tempMax: maxT !== '-' ? `${maxT}℃` : '-',

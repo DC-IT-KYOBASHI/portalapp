@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useApi } from '../../hooks/useApi'
 import type { FeedbackApiResponse } from '../../types'
 import BackToHomeButton from '../../components/BackToHomeButton'
+import { AppIcon } from '../../components/AppIcon'
 
 export default function FeedbackForm() {
   const [type, setType] = useState<'bug' | 'feature'>('bug')
@@ -34,7 +35,8 @@ export default function FeedbackForm() {
       <div className="mb-8">
         <BackToHomeButton />
         <h2 className="text-3xl font-black tracking-tight flex items-center gap-2.5">
-          📮 不具合報告・ご要望
+          <AppIcon name="feedback" className="w-8 h-8 text-teal-600 dark:text-teal-400" />
+          <span>不具合報告・ご要望</span>
         </h2>
         <p className="text-base text-body mt-2 leading-relaxed">
           システム情報部へのアプリに関する不具合の報告や、新しい機能の要望などをお送りください。
@@ -46,7 +48,9 @@ export default function FeedbackForm() {
       <div className="glass-panel rounded-3xl p-6 md:p-8">
         {submitStatus === 'success' ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <div className="text-6xl mb-4">✨</div>
+            <div className="p-4 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-4">
+              <AppIcon name="check-circle" className="w-12 h-12" />
+            </div>
             <h3 className="text-2xl font-bold text-green-600 dark:text-green-400 mb-2">
               送信完了しました！
             </h3>
@@ -65,8 +69,9 @@ export default function FeedbackForm() {
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             {submitStatus === 'error' && (
-              <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-600 dark:text-red-400 font-bold text-sm">
-                ⚠️ {apiError}
+              <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-600 dark:text-red-400 font-bold text-sm flex items-center gap-2">
+                <AppIcon name="alert-triangle" className="w-4 h-4" />
+                <span>{apiError}</span>
               </div>
             )}
 
@@ -86,7 +91,10 @@ export default function FeedbackForm() {
                     onChange={() => setType('bug')}
                     className="hidden"
                   />
-                  <span>🐛 不具合の報告</span>
+                  <span className="inline-flex items-center gap-2">
+                    <AppIcon name="bug" className="w-5 h-5" />
+                    <span>不具合の報告</span>
+                  </span>
                 </label>
                 <label
                   className={`flex-1 flex items-center justify-center gap-2 p-3.5 text-base border rounded-xl cursor-pointer transition-all ${type === 'feature' ? 'bg-blue-500/10 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'border-slate-300 dark:border-slate-600 text-muted hover:text-body'}`}
@@ -99,7 +107,10 @@ export default function FeedbackForm() {
                     onChange={() => setType('feature')}
                     className="hidden"
                   />
-                  <span>💡 機能のご要望</span>
+                  <span className="inline-flex items-center gap-2">
+                    <AppIcon name="lightbulb" className="w-5 h-5" />
+                    <span>機能のご要望</span>
+                  </span>
                 </label>
               </div>
             </div>

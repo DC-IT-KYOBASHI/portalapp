@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useApi } from '../../hooks/useApi'
 import type { Changelog as ChangelogType } from '../../types'
 import BackToHomeButton from '../../components/BackToHomeButton'
+import { AppIcon } from '../../components/AppIcon'
 
 export default function Changelog() {
   const { data, error, isLoading, execute } = useApi<ChangelogType[]>([])
@@ -18,8 +19,8 @@ export default function Changelog() {
           <BackToHomeButton />
         </div>
         <h1 className="text-3xl font-bold mb-4 flex items-center justify-center gap-3">
-          <span className="text-4xl">📝</span>
-          更新履歴
+          <AppIcon name="changelog" className="w-8 h-8 text-teal-600 dark:text-teal-400" />
+          <span>更新履歴</span>
         </h1>
         <p className="text-base text-body">
           アプリ集のアップデートや修正履歴を確認できます。
@@ -46,7 +47,7 @@ export default function Changelog() {
               <div key={log.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                 {/* タイムラインの丸ポチ */}
                 <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-teal-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                  <span className="text-xs">✨</span>
+                  <AppIcon name="sparkles" className="w-4 h-4" />
                 </div>
                 
                 {/* 履歴カード */}

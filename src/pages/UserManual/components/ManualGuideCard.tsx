@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { AppGuideSection } from '../data/manualData'
 import { isSafeExternalOrBaseHref, isSafeInternalRoute } from '../../../utils/url'
 import ManualScreenshot from './ManualScreenshot'
+import { AppIcon } from '../../../components/AppIcon'
 
 interface ManualGuideCardProps {
   section: AppGuideSection
@@ -28,9 +29,7 @@ const ManualGuideCard = memo(function ManualGuideCard({ section }: ManualGuideCa
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/10 dark:border-white/10 pb-4">
         <div className="flex flex-wrap items-center gap-2.5">
           <h3 className="text-xl font-black flex items-center gap-2.5">
-            <span aria-hidden="true" className="text-2xl">
-              {section.icon}
-            </span>
+            <AppIcon name={section.icon} className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             <span>{section.title}</span>
           </h3>
           {section.audienceTag && (
@@ -88,7 +87,10 @@ const ManualGuideCard = memo(function ManualGuideCard({ section }: ManualGuideCa
 
           {section.note && (
             <div className="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/25 text-sm leading-relaxed space-y-1">
-              <p className="font-bold text-teal-800 dark:text-teal-300">{section.note.title}</p>
+              <p className="font-bold text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+                {section.note.icon && <AppIcon name={section.note.icon} className="w-4 h-4" />}
+                <span>{section.note.title}</span>
+              </p>
               <p className="text-body">{section.note.body}</p>
             </div>
           )}

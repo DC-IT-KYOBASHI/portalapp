@@ -1,4 +1,6 @@
 import type { WeeklyForecastItem, DailyForecast } from '../types'
+import { getWeatherEmoji } from '../services/jmaApi'
+import { AppIcon, WeatherIcon } from '../../../components/AppIcon'
 
 interface Props {
   today: DailyForecast
@@ -7,21 +9,29 @@ interface Props {
 }
 
 export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) {
+  const todayIcon = today.weatherIcon ?? getWeatherEmoji(today.weatherCode).icon
+  const tomorrowIcon = tomorrow
+    ? tomorrow.weatherIcon ?? getWeatherEmoji(tomorrow.weatherCode).icon
+    : 'cloud-sun'
+
   return (
     <div className="space-y-6">
       {/* 今日・明日の時間帯別降水確率 */}
       <div className="glass-panel p-5 rounded-3xl border border-white/50 dark:border-white/15 shadow-md">
         <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
-          <span>⏱️</span>
+          <AppIcon name="clock" className="w-5 h-5 text-sky-600 dark:text-sky-400" />
           <span>今日・明日の降水確率と詳細</span>
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* 今日 */}
           <div className="bg-black/5 dark:bg-white/5 p-4 rounded-2xl">
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex justify-between items-center gap-2 mb-2">
               <span className="text-base font-bold">今日 ({today.date})</span>
-              <span className="text-lg font-bold">{today.weatherEmoji} {today.weatherText}</span>
+              <span className="inline-flex items-center gap-1.5 text-base font-bold">
+                <WeatherIcon type={todayIcon} className="w-5 h-5" />
+                <span>{today.weatherText}</span>
+              </span>
             </div>
             
             {today.pops.length > 0 ? (
@@ -43,9 +53,12 @@ export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) 
           {/* 明日 */}
           {tomorrow && (
             <div className="bg-black/5 dark:bg-white/5 p-4 rounded-2xl">
-              <div className="flex justify-between items-center mb-1">
+              <div className="flex justify-between items-center gap-2 mb-1">
                 <span className="text-base font-bold">明日 ({tomorrow.date})</span>
-                <span className="text-lg font-bold">{tomorrow.weatherEmoji} {tomorrow.weatherText}</span>
+                <span className="inline-flex items-center gap-1.5 text-base font-bold">
+                  <WeatherIcon type={tomorrowIcon} className="w-5 h-5" />
+                  <span>{tomorrow.weatherText}</span>
+                </span>
               </div>
               
               {/* 気温表示 */}
@@ -70,9 +83,19 @@ export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) 
                 </div>
               )}
 
-              <div className="mt-2 pt-2 border-t border-black/5 dark:border-white/10 text-sm text-body space-y-0.5">
-                {tomorrow.wind && <div>🌬️ 風: {tomorrow.wind}</div>}
-                {tomorrow.wave && <div>🌊 波: {tomorrow.wave}</div>}
+              <div className="mt-2 pt-2 border-t border-black/5 dark:border-white/10 text-sm text-body space-y-1">
+                {tomorrow.wind && (
+                  <div className="flex items-start gap-1.5">
+                    <AppIcon name="wind" className="w-4 h-4 mt-0.5 text-sky-600 dark:text-sky-400" />
+                    <span>風: {tomorrow.wind}</span>
+                  </div>
+                )}
+                {tomorrow.wave && (
+                  <div className="flex items-start gap-1.5">
+                    <AppIcon name="waves" className="w-4 h-4 mt-0.5 text-blue-600 dark:text-blue-400" />
+                    <span>波: {tomorrow.wave}</span>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -82,7 +105,7 @@ export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) 
       {/* 週間天気予報（7日間） */}
       <div className="glass-panel p-5 rounded-3xl border border-white/50 dark:border-white/15 shadow-md">
         <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
-          <span>📅</span>
+          <AppIcon name="calendar" className="w-5 h-5 text-sky-600 dark:text-sky-400" />
           <span>週間天気予報（大阪府・大阪市）</span>
         </h3>
 
@@ -93,6 +116,7 @@ export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) 
             {weekly.map((item, idx) => {
               const isSunday = item.dayOfWeek === '日'
               const isSaturday = item.dayOfWeek === '土'
+              const itemIcon = item.weatherIcon ?? getWeatherEmoji(item.weatherCode).icon
 
               return (
                 <div
@@ -116,7 +140,9 @@ export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) 
                   </div>
 
                   {/* 天気アイコン */}
-                  <div className="text-3xl my-2">{item.weatherEmoji}</div>
+                  <div className="my-2.5">
+                    <WeatherIcon type={itemIcon} className="w-8 h-8" />
+                  </div>
 
                   {/* 天気名 */}
                   <div className="text-sm font-semibold truncate w-full mb-2 text-body" title={item.weatherText}>
@@ -131,8 +157,9 @@ export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) 
                   </div>
 
                   {/* 降水確率 */}
-                  <div className="text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2.5 py-0.5 rounded-full mt-1 border border-blue-500/20">
-                    ☂️ {item.pop}
+                  <div className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2.5 py-0.5 rounded-full mt-1 border border-blue-500/20">
+                    <AppIcon name="umbrella" className="w-3.5 h-3.5" />
+                    <span>{item.pop}</span>
                   </div>
                 </div>
               )

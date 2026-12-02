@@ -1,17 +1,20 @@
+import type { AppIconName } from '../../../components/AppIcon'
+
 export interface ManualBasicTip {
-  readonly icon: string
+  readonly icon: AppIconName
   readonly title: string
   readonly description: string
 }
 
 export interface ManualNote {
+  readonly icon?: AppIconName
   readonly title: string
   readonly body: string
 }
 
 export interface AppGuideSection {
   readonly id: string
-  readonly icon: string
+  readonly icon: AppIconName
   readonly title: string
   readonly quickNeed: string
   readonly quickBadge?: string
@@ -41,25 +44,25 @@ export const MANUAL_UPDATED_AT = '2026-12-02'
 
 export const manualBasicTips: readonly ManualBasicTip[] = [
   {
-    icon: '✨',
+    icon: 'sparkles',
     title: 'タイトルを押すとホームに戻る',
     description:
       '左上の「DCITエキスパート京橋オフィス アプリ集」を押すと、いつでもトップ画面へ戻れます。',
   },
   {
-    icon: '🌙 / ☀️',
+    icon: 'moon',
     title: '画面の明るさ（ダークモード）切替',
     description:
-      '目が疲れにくい暗い画面（ダークモード）と明るい画面をワンクリックで切り替えられます。',
+      '右上の月／太陽アイコンから、目が疲れにくい暗い画面（ダークモード）と明るい画面をワンクリックで切り替えられます。',
   },
   {
-    icon: '☰',
+    icon: 'menu',
     title: 'メニューから全画面へジャンプ',
     description:
-      'ホーム画面に戻らなくても、メニューから別のアプリや「📝 更新履歴」へ直接移動できます。',
+      'ホーム画面に戻らなくても、右上のメニューボタンから別のアプリや「更新履歴」へ直接移動できます。',
   },
   {
-    icon: '← / ↑',
+    icon: 'corner-up-left',
     title: 'ホームに戻る ／ 右下の ↑ ボタン',
     description:
       '各画面の左上からホームへ戻れます。ページを下にスクロールすると、右下に一番上へ戻るボタンが出ます。',
@@ -74,7 +77,7 @@ export const manualBasicTips: readonly ManualBasicTip[] = [
 export const appGuides: readonly AppGuideSection[] = [
   {
     id: 'weather',
-    icon: '⛅',
+    icon: 'weather',
     title: 'お天気・気圧・防災情報',
     quickNeed: '今日の天気・気圧・警報を確認したい',
     summary:
@@ -92,7 +95,7 @@ export const appGuides: readonly AppGuideSection[] = [
   },
   {
     id: 'pomodoro',
-    icon: '🍅',
+    icon: 'timer',
     title: 'ポモドーロタイマー',
     quickNeed: '時間を区切って集中して作業したい',
     summary:
@@ -100,12 +103,13 @@ export const appGuides: readonly AppGuideSection[] = [
     route: '/pomodoro',
     actionLabel: 'ポモドーロタイマーを開く',
     steps: [
-      '右上の「+ 追加」ボタンを押して、作業カードを増やします（不要なカードは「✕」で消せます）。',
-      '作業名を入力し、時間を変えたいときは「⚙」ボタンから作業時間・休憩時間（分）を調整します。',
+      '右上の「+ 追加」ボタンを押して、作業カードを増やします（不要なカードは右上の閉じるボタンで消せます）。',
+      '作業名を入力し、時間を変えたいときは左上の設定ボタンから作業時間・休憩時間（分）を調整します。',
       '「START」でカウント開始、終了するとお知らせが出ます。「RESET」で元の時間に戻せます。',
     ],
     note: {
-      title: '🔒 入力した作業内容の保存について',
+      icon: 'lock',
+      title: '入力した作業内容の保存について',
       body: '作業名や時間設定は、今お使いのパソコン／スマホのブラウザの中にだけ保存されます（外へ送信されません）。別のパソコンやシークレットウィンドウでは引き継がれません。',
     },
     screenshot: '04_pomodoro.webp',
@@ -115,7 +119,7 @@ export const appGuides: readonly AppGuideSection[] = [
   },
   {
     id: 'prompts',
-    icon: '🤖',
+    icon: 'prompts',
     title: 'AIプロンプト逆引き辞典',
     quickNeed: 'AI（ChatGPT・Gemini等）への聞き方を探したい',
     summary:
@@ -134,7 +138,7 @@ export const appGuides: readonly AppGuideSection[] = [
   },
   {
     id: 'certifications',
-    icon: '🎓',
+    icon: 'certifications',
     title: '資格学習ナビ',
     quickNeed: '資格の公式サイトや無料過去問を探したい',
     summary:
@@ -143,8 +147,8 @@ export const appGuides: readonly AppGuideSection[] = [
     actionLabel: '資格学習ナビを開く',
     steps: [
       '左の分野（IPA・情報処理、オフィス・事務・会計 など）または上の検索欄で資格を探します。',
-      'カードの「🏛️ 公式概要ページ」「📝 受験申し込み案内」「📚 無料学習・過去問サイト」を押すと新しいタブで開きます。',
-      '画面上部の「📅 〇年〇月〇日時点の情報です」を確認し、最新の受験料・日程は必ず公式ページでもご確認ください。',
+      'カードの「公式概要ページ」「受験申し込み案内」「無料学習サイト・過去問演習」を押すと新しいタブで開きます。',
+      '画面上部の「〇年〇月〇日時点の情報です」を確認し、最新の受験料・日程は必ず公式ページでもご確認ください。',
     ],
     screenshot: '06_certifications.webp',
     screenshotAlt: '資格学習ナビの画面',
@@ -153,7 +157,7 @@ export const appGuides: readonly AppGuideSection[] = [
   },
   {
     id: 'portfolios',
-    icon: '💼',
+    icon: 'portfolios',
     title: 'ポートフォリオ一覧',
     quickNeed: '事業所のみんなが作った作品を見てみたい',
     summary:
@@ -162,7 +166,7 @@ export const appGuides: readonly AppGuideSection[] = [
     actionLabel: 'ポートフォリオ一覧を開く',
     points: [
       '上の検索欄に作品名・制作者名・使用技術（React、PHP など）を入れるとすぐに見つかります。',
-      '各カードの「🌐 公開サイトを見る」や「🐙 GitHubを見る」から実際の作品を確認できます。',
+      '各カードの「公開サイトを見る」や「GitHubを見る」から実際の作品を確認できます。',
       '自分の作品を載せたいときは、「作品名」「表示してほしいニックネーム（本名不可）」「公開URL」を添えてシステム情報部または支援員へご相談ください。',
     ],
     screenshot: '07_portfolios.webp',
@@ -172,7 +176,7 @@ export const appGuides: readonly AppGuideSection[] = [
   },
   {
     id: 'airregi',
-    icon: '🧾',
+    icon: 'airregi',
     title: 'エアレジCSV統合',
     quickNeed: 'エアレジの売上CSVを1つにまとめたい',
     quickBadge: '担当用',
@@ -182,14 +186,15 @@ export const appGuides: readonly AppGuideSection[] = [
     externalPath: 'airregi-csv/index.html',
     actionLabel: 'エアレジCSV統合を開く（新しいタブ）',
     steps: [
-      'ホームまたはメニューから「🧾 エアレジCSV統合」を開きます（新しいタブで開きます）。',
+      'ホームまたはメニューから「エアレジCSV統合」を開きます（新しいタブで開きます）。',
       '画面のファイル選択エリアに、まとめたい単日CSVファイルをドラッグ＆ドロップ（または選択）します。',
       '画面に表示された集計結果を確認し、「統合CSVを保存」ボタンを押してダウンロードします。',
       '終わったら左上の「← ポータルトップへ戻る」からホーム画面へ戻れます。',
     ],
     note: {
-      title: '🛡️ 安心設計＆オフライン保存用（単一HTML版）',
-      body: '選んだCSVファイルの中身はブラウザ内だけで変換され、外部送信・保存は一切ありません。また、ページ下部の「💾 ローカル保存用HTMLをダウンロード」から単一HTML版を保存すれば、ネット未接続のパソコンでもオフライン利用できます。',
+      icon: 'shield-check',
+      title: '安心設計＆オフライン保存用（単一HTML版）',
+      body: '選んだCSVファイルの中身はブラウザ内だけで変換され、外部送信・保存は一切ありません。また、ページ下部の「ローカル保存用HTMLをダウンロード」から単一HTML版を保存すれば、ネット未接続のパソコンでもオフライン利用できます。',
     },
     screenshot: '08_airregi_csv.webp',
     screenshotAlt: 'エアレジCSV統合ツールの画面',
@@ -198,7 +203,7 @@ export const appGuides: readonly AppGuideSection[] = [
   },
   {
     id: 'feedback',
-    icon: '📮',
+    icon: 'feedback',
     title: '不具合報告・ご要望',
     quickNeed: '不具合を見つけた／改善アイデアを送りたい',
     summary:
@@ -206,11 +211,12 @@ export const appGuides: readonly AppGuideSection[] = [
     route: '/feedback',
     actionLabel: '不具合報告・ご要望を開く',
     steps: [
-      '「🐛 不具合の報告」または「💡 機能のご要望」のどちらかを選びます。',
+      '「不具合の報告」または「機能のご要望」のどちらかを選びます。',
       '件名（タイトル）と詳しい内容を入力し、「システム情報部へ送信する」を押します。',
     ],
     note: {
-      title: '📝 送信時のお願い',
+      icon: 'file-text',
+      title: '送信時のお願い',
       body: 'お名前・連絡先・パスワードなどの個人情報や機密情報は書かずに送信してください。送られた内容はシステム情報部が確認します。',
     },
     screenshot: '09_feedback.webp',
@@ -220,11 +226,11 @@ export const appGuides: readonly AppGuideSection[] = [
   },
   {
     id: 'changelog',
-    icon: '📝',
+    icon: 'changelog',
     title: '更新履歴',
     quickNeed: '最近のアップデート内容を知りたい',
     summary:
-      'ポータルサイトに新しく追加された機能や改善内容を、バージョンごとに新しい順で確認できます。右上のメニュー（☰）からいつでも開けます。',
+      'ポータルサイトに新しく追加された機能や改善内容を、バージョンごとに新しい順で確認できます。右上のメニューボタンからいつでも開けます。',
     route: '/changelog',
     actionLabel: '更新履歴を開く',
     screenshot: '10_changelog.webp',
@@ -256,7 +262,7 @@ export const faqItems: readonly ManualFaqItem[] = [
   {
     id: 'faq-contact',
     q: '自分のポートフォリオを載せたいときや、使い方が分からないときはどうすればいいですか？',
-    a: 'ポータル内の「📮 不具合報告・ご要望」フォームから送るか、事業所のシステム情報部メンバー・支援員までお気軽にお声がけください。',
+    a: 'ポータル内の「不具合報告・ご要望」フォームから送るか、事業所のシステム情報部メンバー・支援員までお気軽にお声がけください。',
     keywords: ['ポートフォリオ', '掲載', '相談', '問い合わせ', '使い方'],
   },
 ]
