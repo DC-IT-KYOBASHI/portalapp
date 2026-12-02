@@ -6,10 +6,15 @@ import {
 } from './data/certifications'
 import type { CertificationData, CertificationsApiResponse } from '../../types'
 import { useApi } from '../../hooks/useApi'
-import { API_BASE_URL } from '../../config'
 import BackToHomeButton from '../../components/BackToHomeButton'
 import SearchInput from '../../components/SearchInput'
 import { AppIcon } from '../../components/AppIcon'
+import {
+  AdminEditLink,
+  ApiFallbackBanner,
+  EmptyStateCard,
+  LoadingStateCard,
+} from '../../components/DataPagePrimitives'
 import { formatJapaneseDate } from '../../utils/date'
 import { isSafeHttpUrl } from '../../utils/url'
 
@@ -140,18 +145,7 @@ export default function Certifications() {
               <AppIcon name="certifications" className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
               <span>資格学習ナビ</span>
             </h1>
-            <a
-              href={`${API_BASE_URL}?module=Certifications`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 px-3 py-2 rounded-lg transition-colors font-bold w-fit border border-blue-500/20"
-            >
-              <AppIcon name="pencil" className="w-4 h-4" />
-              <span>資格・リンクの追加・編集ページへ</span>
-              <span className="text-xs bg-red-500/10 text-red-600 dark:text-red-300 px-2 py-0.5 rounded ml-1 border border-red-500/20">
-                内部NW専用
-              </span>
-            </a>
+            <AdminEditLink module="Certifications" label="資格・リンクの追加・編集ページへ" />
           </div>
           <p className="text-base text-body mb-3 leading-relaxed">
             IT資格・オフィス資格などの公式概要、受験申し込みページ、無料で使える過去問・学習サイトをまとめています。各ボタンからそのまま別タブで開けます。
@@ -183,31 +177,16 @@ export default function Certifications() {
           )}
         </div>
 
-        {error && (
-          <div
-            role="status"
-            className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center gap-3 text-sm font-bold"
-          >
-            <AppIcon name="alert-triangle" className="w-5 h-5" />
-            <span>
-              サーバーとの通信に失敗したため、アプリ内蔵の標準データを表示しています。（{error}）
-            </span>
-          </div>
-        )}
+        {error && <ApiFallbackBanner error={error} />}
 
         {isLoading ? (
-          <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-70">
-            <AppIcon name="loader" className="w-10 h-10 text-emerald-600 dark:text-emerald-400 animate-spin mb-4" />
-            <p className="font-bold">データを読み込み中...</p>
-          </div>
+          <LoadingStateCard iconColorClass="text-emerald-600 dark:text-emerald-400" />
         ) : filteredCertifications.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-12 flex flex-col items-center justify-center opacity-60">
-            <AppIcon name="book-marked" className="w-10 h-10 text-muted mb-4" />
-            <p className="font-bold">該当する資格情報が見つかりませんでした。</p>
-            <p className="text-sm mt-2">
-              検索キーワードを変えるか、カテゴリを「すべて」にしてお試しください。
-            </p>
-          </div>
+          <EmptyStateCard
+            icon="book-marked"
+            title="該当する資格情報が見つかりませんでした。"
+            hint="検索キーワードを変えるか、カテゴリを「すべて」にしてお試しください。"
+          />
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
             {filteredCertifications.map((cert) => {

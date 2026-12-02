@@ -1,5 +1,5 @@
 import type { WeeklyForecastItem, DailyForecast } from '../types'
-import { getWeatherEmoji } from '../services/jmaApi'
+import { resolveWeatherIcon } from '../services/jmaApi'
 import { AppIcon, WeatherIcon } from '../../../components/AppIcon'
 
 interface Props {
@@ -9,9 +9,9 @@ interface Props {
 }
 
 export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) {
-  const todayIcon = today.weatherIcon ?? getWeatherEmoji(today.weatherCode).icon
+  const todayIcon = resolveWeatherIcon(today.weatherIcon, today.weatherCode)
   const tomorrowIcon = tomorrow
-    ? tomorrow.weatherIcon ?? getWeatherEmoji(tomorrow.weatherCode).icon
+    ? resolveWeatherIcon(tomorrow.weatherIcon, tomorrow.weatherCode)
     : 'cloud-sun'
 
   return (
@@ -116,7 +116,7 @@ export default function WeeklyForecastTable({ today, tomorrow, weekly }: Props) 
             {weekly.map((item, idx) => {
               const isSunday = item.dayOfWeek === '日'
               const isSaturday = item.dayOfWeek === '土'
-              const itemIcon = item.weatherIcon ?? getWeatherEmoji(item.weatherCode).icon
+              const itemIcon = resolveWeatherIcon(item.weatherIcon, item.weatherCode)
 
               return (
                 <div

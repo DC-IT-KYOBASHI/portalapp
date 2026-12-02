@@ -1,20 +1,20 @@
-import type { AppIconName } from '../../../components/AppIcon'
+import type { ManualIconName } from '../components/ManualIcon'
 
 export interface ManualBasicTip {
-  readonly icon: AppIconName
+  readonly icon: ManualIconName
   readonly title: string
   readonly description: string
 }
 
 export interface ManualNote {
-  readonly icon?: AppIconName
+  readonly icon?: ManualIconName
   readonly title: string
   readonly body: string
 }
 
 export interface AppGuideSection {
   readonly id: string
-  readonly icon: AppIconName
+  readonly icon: ManualIconName
   readonly title: string
   readonly quickNeed: string
   readonly quickBadge?: string
