@@ -102,7 +102,7 @@ export default function UserManual() {
             </h1>
             <p className="text-base text-body mt-2 leading-relaxed">
               {APP_CONFIG.PORTAL_NAME}（{APP_CONFIG.VERSION}
-              ）の使い方を、実際の画面付きでわかりやすくまとめています。アカウント登録やログインは不要です。
+              ）の基本操作と各アプリの使い方をまとめています。アカウント登録・ログインは不要です。
             </p>
             <p className="inline-flex items-center gap-2 text-sm font-bold px-3.5 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/20 text-body mt-3">
               <ManualIcon name="calendar" className="w-4 h-4 text-slate-600 dark:text-slate-300" />
@@ -125,7 +125,7 @@ export default function UserManual() {
               <span>PDF版マニュアル（印刷・保存用）</span>
             </p>
             <p className="text-sm text-body leading-relaxed">
-              このページと同じ内容を、印刷やオフライン確認に便利なPDF形式でも閲覧できます。
+              このページと同内容のPDF版を閲覧・保存できます。
             </p>
           </div>
           <a
@@ -189,7 +189,7 @@ export default function UserManual() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20 transition-colors"
                 >
                   <ManualIcon name="sparkles" className="w-4 h-4" />
-                  <span>まず基本操作を見る</span>
+                  <span>基本操作</span>
                 </button>
                 <button
                   type="button"
@@ -263,7 +263,7 @@ export default function UserManual() {
                   1. 画面の見方と基本操作
                 </h2>
                 <p className="text-base text-body leading-relaxed">
-                  パソコンでもスマートフォンでも同じURLから使えます。よく使う方はブラウザの「お気に入り（ブックマーク）」へ登録しておくとすぐ開けます。
+                  パソコン・スマートフォンのブラウザから同じURLで利用できます。よく利用する場合はブックマーク登録を推奨します。
                 </p>
               </div>
 
@@ -271,13 +271,13 @@ export default function UserManual() {
                 <ManualScreenshot
                   filename="01_home.webp"
                   alt="ポータルホーム画面"
-                  caption="ポータルホーム画面（上の天気欄と各アプリのカードが並んでいます）"
+                  caption="ポータルホーム画面（上部の天気欄と各アプリ一覧）"
                   priority="high"
                 />
                 <ManualScreenshot
                   filename="02_menu.webp"
                   alt="ヘッダーメニューを開いた状態"
-                  caption="右上のメニューボタンを押すと、すべての画面へすぐ移動できます"
+                  caption="右上のメニューから各画面へ移動できます"
                   priority="lazy"
                 />
               </div>
